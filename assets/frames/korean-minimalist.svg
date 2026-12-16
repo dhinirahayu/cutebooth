@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <!-- Sage Green Minimalist Frame with 4 Crisp Cutouts -->
+  <path fill="#C8D7C2" fill-rule="evenodd" d="
+    M0,0 H600 V1800 H0 Z
+    M46,84 H554 Q558,84 558,88 V432 Q558,436 554,436 H46 Q42,436 42,432 V88 Q42,84 46,84 Z
+    M46,464 H554 Q558,464 558,468 V812 Q558,816 554,816 H46 Q42,816 42,812 V468 Q42,464 46,464 Z
+    M46,844 H554 Q558,844 558,848 V1192 Q558,1196 554,1196 H46 Q42,1196 42,1192 V848 Q42,844 46,844 Z
+    M46,1224 H554 Q558,1224 558,1228 V1572 Q558,1576 554,1576 H46 Q42,1576 42,1572 V1228 Q42,1224 46,1224 Z
+  "/>
+
+  <!-- Ultra-clean thin studio border -->
+  <rect x="20" y="20" width="560" height="1760" fill="none" stroke="#4D5E4A" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- Subtle inner borders around cutouts -->
+  <g fill="none" stroke="#4D5E4A" stroke-width="1.4" opacity="0.5">
+    <rect x="42" y="84" width="516" height="352" rx="4"/>
+    <rect x="42" y="464" width="516" height="352" rx="4"/>
+    <rect x="42" y="844" width="516" height="352" rx="4"/>
+    <rect x="42" y="1224" width="516" height="352" rx="4"/>
+  </g>
+
+  <!-- Minimal Top Header -->
+  <text x="44" y="56" font-family="'Trebuchet MS', Arial, sans-serif" font-size="15" letter-spacing="4" fill="#3D4C3A">SEOUL STUDIO 4CUT</text>
+  <text x="556" y="56" text-anchor="end" font-family="'Courier New', monospace" font-size="14" fill="#3D4C3A">NO. 04</text>
+
+  <!-- Minimal Bottom Branding (Timestamp is rendered dynamically right below in Canvas Layer 3) -->
+  <line x1="42" y1="1620" x2="558" y2="1620" stroke="#4D5E4A" stroke-width="1.2" opacity="0.45"/>
+  <text x="300" y="1672" text-anchor="middle" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="bold" font-size="26" letter-spacing="6" fill="#2E3A2C">PHOTOMATIC</text>
+  <text x="300" y="1704" text-anchor="middle" font-family="'Trebuchet MS', Arial, sans-serif" font-size="14" letter-spacing="3.5" fill="#4D5E4A">MINIMALIST EDITION</text>
+</svg>
+

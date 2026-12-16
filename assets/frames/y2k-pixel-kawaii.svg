@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <defs>
+    <pattern id="y2kGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#A0E7E5"/>
+      <path d="M30,0 H0 V30" fill="none" stroke="#BCEFF0" stroke-width="1.5"/>
+    </pattern>
+
+    <!-- Pixel 4-point Sparkle -->
+    <g id="pixelSparkle">
+      <rect x="-2" y="-14" width="4" height="28" fill="#FFFFFF"/>
+      <rect x="-14" y="-2" width="28" height="4" fill="#FFFFFF"/>
+      <rect x="-6" y="-6" width="12" height="12" fill="#FFF47D"/>
+      <rect x="-2" y="-2" width="4" height="4" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Pixel Heart -->
+    <g id="pixelHeart">
+      <rect x="-12" y="-8" width="8" height="4" fill="#FF7EB6"/>
+      <rect x="4" y="-8" width="8" height="4" fill="#FF7EB6"/>
+      <rect x="-16" y="-4" width="12" height="4" fill="#FF7EB6"/>
+      <rect x="4" y="-4" width="12" height="4" fill="#FF7EB6"/>
+      <rect x="-16" y="0" width="32" height="4" fill="#FF7EB6"/>
+      <rect x="-12" y="4" width="24" height="4" fill="#FF7EB6"/>
+      <rect x="-8" y="8" width="16" height="4" fill="#FF7EB6"/>
+      <rect x="-4" y="12" width="8" height="4" fill="#FF7EB6"/>
+      <rect x="-12" y="-4" width="4" height="4" fill="#FFD6EC"/>
+    </g>
+
+    <!-- Kawaii Y2K Smiley -->
+    <g id="kawaiiSmiley">
+      <circle cx="0" cy="0" r="24" fill="#FFE66D" stroke="#4D3B6B" stroke-width="3.5"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="-12" cy="4" rx="4.5" ry="2.8" fill="#FF8BB8"/>
+      <ellipse cx="12" cy="4" rx="4.5" ry="2.8" fill="#FF8BB8"/>
+      <!-- Cute eyes -->
+      <ellipse cx="-8" cy="-4" rx="2.6" ry="4" fill="#4D3B6B"/>
+      <ellipse cx="8" cy="-4" rx="2.6" ry="4" fill="#4D3B6B"/>
+      <circle cx="-8.8" cy="-5.5" r="1" fill="#FFFFFF"/>
+      <circle cx="7.2" cy="-5.5" r="1" fill="#FFFFFF"/>
+      <!-- Smile -->
+      <path d="M-7,5 Q0,13 7,5" fill="none" stroke="#4D3B6B" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Base Sky-Blue Pixel Grid Frame with 4 Transparent Cutouts -->
+  <path fill="url(#y2kGrid)" fill-rule="evenodd" d="
+    M0,0 H600 V1800 H0 Z
+    M54,84 H546 Q558,84 558,96 V424 Q558,436 546,436 H54 Q42,436 42,424 V96 Q42,84 54,84 Z
+    M54,464 H546 Q558,464 558,476 V804 Q558,816 546,816 H54 Q42,816 42,804 V476 Q42,464 54,464 Z
+    M54,844 H546 Q558,844 558,856 V1184 Q558,1196 546,1196 H54 Q42,1196 42,1184 V856 Q42,844 54,844 Z
+    M54,1224 H546 Q558,1224 558,1236 V1564 Q558,1576 546,1576 H54 Q42,1576 42,1564 V1236 Q42,1224 54,1224 Z
+  "/>
+
+  <!-- Outer Lilac Pixel Border -->
+  <rect x="8" y="8" width="584" height="1784" rx="14" fill="none" stroke="#4D3B6B" stroke-width="4"/>
+  <rect x="14" y="14" width="572" height="1772" rx="10" fill="none" stroke="#E2CFEA" stroke-width="5"/>
+
+  <!-- Y2K Mini Window Header Bar -->
+  <rect x="42" y="24" width="516" height="42" rx="8" fill="#E2CFEA" stroke="#4D3B6B" stroke-width="3"/>
+  <text x="60" y="52" font-family="'Courier New', monospace" font-weight="bold" font-size="22" fill="#4D3B6B">★ KAWAII_CAM.EXE</text>
+  <rect x="478" y="34" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#4D3B6B" stroke-width="2"/>
+  <rect x="504" y="34" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#4D3B6B" stroke-width="2"/>
+  <rect x="530" y="34" width="20" height="20" rx="3" fill="#FF8BB8" stroke="#4D3B6B" stroke-width="2"/>
+
+  <!-- Crisp Pixel Window Borders around Slots -->
+  <g fill="none" stroke="#4D3B6B" stroke-width="4">
+    <rect x="42" y="84" width="516" height="352" rx="12"/>
+    <rect x="42" y="464" width="516" height="352" rx="12"/>
+    <rect x="42" y="844" width="516" height="352" rx="12"/>
+    <rect x="42" y="1224" width="516" height="352" rx="12"/>
+  </g>
+
+  <!-- Decorative Pixel Sparkles, Hearts & Smileys -->
+  <use href="#pixelSparkle" transform="translate(30, 220) scale(0.95)"/>
+  <use href="#pixelSparkle" transform="translate(570, 330) scale(0.9)"/>
+  <use href="#pixelSparkle" transform="translate(570, 960) scale(0.95)"/>
+  <use href="#pixelSparkle" transform="translate(30, 1340) scale(0.9)"/>
+
+  <use href="#kawaiiSmiley" transform="translate(68, 450) scale(0.85)"/>
+  <use href="#pixelHeart" transform="translate(530, 450) scale(0.9)"/>
+  <use href="#pixelSparkle" transform="translate(300, 450) scale(0.75)"/>
+
+  <use href="#pixelHeart" transform="translate(72, 830) scale(0.9)"/>
+  <use href="#kawaiiSmiley" transform="translate(532, 830) scale(0.85)"/>
+  <use href="#pixelSparkle" transform="translate(300, 830) scale(0.75)"/>
+
+  <use href="#pixelSparkle" transform="translate(80, 1210) scale(0.85)"/>
+  <use href="#pixelHeart" transform="translate(300, 1210) scale(0.85)"/>
+  <use href="#pixelSparkle" transform="translate(520, 1210) scale(0.85)"/>
+
+  <!-- Footer Y2K Pixel Banner -->
+  <rect x="46" y="1604" width="508" height="148" rx="14" fill="#FFFFFF" stroke="#4D3B6B" stroke-width="3.5"/>
+  <rect x="54" y="1612" width="492" height="32" rx="6" fill="#B8F2E6" stroke="#4D3B6B" stroke-width="2"/>
+  <text x="300" y="1635" text-anchor="middle" font-family="'Courier New', monospace" font-weight="bold" font-size="18" fill="#4D3B6B">★ PIXEL KAWAII STUDIO ★</text>
+
+  <use href="#kawaiiSmiley" transform="translate(106, 1696) scale(1.05)"/>
+  <use href="#pixelHeart" transform="translate(496, 1694) scale(1.1)"/>
+  <use href="#pixelSparkle" transform="translate(442, 1680) scale(0.8)"/>
+  <text x="292" y="1692" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-weight="bold" font-size="30" fill="#4D3B6B">Y2K BESTIES!</text>
+  <text x="292" y="1722" text-anchor="middle" font-family="'Courier New', monospace" font-weight="bold" font-size="17" fill="#7D5BA6">SUPER CUTE MEMORIES ✦</text>
+</svg>
+
