@@ -1,8 +1,7 @@
 /**
- * DiniBooth Interactive Photobooth — Complete 6-Stage Client-Side Application
- * Supports Guest & Local Auth, IndexedDB History, WebRTC Camera + Demo Mode,
- * 5 Built-in Frames (4 PNG + Korean Minimalist) + Custom PNG Upload,
- * Manual Filter Sliders, Drag-and-Drop Stickers, GIF89a + WebM Export, QR Code & Print.
+ * CuteBooth Editorial Photobooth — Complete Client-Side Studio
+ * Flow: 1) Login Email (Required) -> 2) Alur -> 3) Ukuran & Frame -> 4) Kamera (Live Filter Saved)
+ *       -> 5) Edit Filter Manual & Stiker -> 6) Video/GIF -> 7) Hasil (QR, Print, Profil & Riwayat).
  */
 (() => {
   'use strict';
@@ -50,15 +49,72 @@
   ];
 
   const FRAME_ASSETS = {
-    receipt: { label: 'Snap Receipt', src: 'assets/frames/Code_Generated_Image.png', slotType: 'png', chromaClean: true },
-    coquette: { label: 'Coquette Ribbon', src: 'assets/frames/Code_Generated_Image (1).png', slotType: 'png', chromaClean: true },
-    y2k: { label: 'Y2K Cyber Chrome', src: 'assets/frames/Code_Generated_Image (2).png', slotType: 'png', chromaClean: true },
-    newspaper: { label: 'The Daily Snap', src: 'assets/frames/Code_Generated_Image (3).png', slotType: 'png', chromaClean: true },
-    'coquette-svg': { label: 'Coquette Lace', src: 'assets/frames/coquette-ribbon.svg', slotType: 'svg', chromaClean: false },
-    'y2k-svg': { label: 'Y2K Pixel Kawaii', src: 'assets/frames/y2k-pixel-kawaii.svg', slotType: 'svg', chromaClean: false },
-    'film-svg': { label: 'Vintage Film Roll', src: 'assets/frames/vintage-film-roll.svg', slotType: 'svg', chromaClean: false },
-    'korean-sage-svg': { label: 'Korean Sage', src: 'assets/frames/korean-minimalist.svg', slotType: 'svg', chromaClean: false },
-    'korean-cream-svg': { label: 'Korean Cream', src: 'assets/frames/korean-minimalist-cream.svg', slotType: 'svg', chromaClean: false },
+    'choco-bear': {
+      label: 'Choco Bear',
+      src: 'assets/frames/frame-choco-bear.png',
+      slotType: 'custom',
+      chromaClean: false,
+      poseCount: 4,
+      fixedPoseCount: true,
+      nativeDim: { w: 548, h: 1071 },
+      slots: [
+        { x: 133, y: 38, w: 319, h: 221 },
+        { x: 133, y: 287, w: 317, h: 221 },
+        { x: 133, y: 534, w: 317, h: 222 },
+        { x: 138, y: 788, w: 315, h: 217 },
+      ],
+    },
+    'airmail-memories': {
+      label: 'Airmail Memories',
+      src: 'assets/frames/frame-airmail-memories.png',
+      slotType: 'custom',
+      chromaClean: false,
+      poseCount: 3,
+      fixedPoseCount: true,
+      nativeDim: { w: 493, h: 1268 },
+      slots: [
+        { x: 49, y: 55, w: 398, h: 276 },
+        { x: 49, y: 373, w: 399, h: 263 },
+        { x: 50, y: 677, w: 399, h: 254 },
+      ],
+    },
+    'burgundy-ticket': {
+      label: 'Burgundy Ticket',
+      src: 'assets/frames/frame-burgundy-ticket.png',
+      slotType: 'custom',
+      chromaClean: false,
+      poseCount: 3,
+      fixedPoseCount: true,
+      nativeDim: { w: 379, h: 1104 },
+      slots: [
+        { x: 45, y: 288, w: 293, h: 174, shape: 'ellipse' },
+        { x: 48, y: 482, w: 290, h: 173, shape: 'ellipse' },
+        { x: 52, y: 677, w: 286, h: 170, shape: 'ellipse' },
+      ],
+    },
+    'hollywood-film': {
+      label: 'Hollywood Film',
+      src: 'assets/frames/frame-hollywood-film.png',
+      slotType: 'custom',
+      chromaClean: false,
+      poseCount: 3,
+      fixedPoseCount: true,
+      nativeDim: { w: 620, h: 1261 },
+      slots: [
+        { x: 134, y: 97, w: 325, h: 339 },
+        { x: 134, y: 462, w: 325, h: 318 },
+        { x: 134, y: 807, w: 325, h: 320 },
+      ],
+    },
+    receipt: { label: 'Snap Receipt', src: 'assets/frames/Code_Generated_Image.png', slotType: 'png', chromaClean: true, poseCount: 4 },
+    coquette: { label: 'Coquette Ribbon', src: 'assets/frames/Code_Generated_Image (1).png', slotType: 'png', chromaClean: true, poseCount: 4 },
+    y2k: { label: 'Y2K Cyber Chrome', src: 'assets/frames/Code_Generated_Image (2).png', slotType: 'png', chromaClean: true, poseCount: 4 },
+    newspaper: { label: 'The Daily Snap', src: 'assets/frames/Code_Generated_Image (3).png', slotType: 'png', chromaClean: true, poseCount: 4 },
+    'coquette-svg': { label: 'Coquette Lace', src: 'assets/frames/coquette-ribbon.svg', slotType: 'svg', chromaClean: false, poseCount: 4 },
+    'y2k-svg': { label: 'Y2K Pixel Kawaii', src: 'assets/frames/y2k-pixel-kawaii.svg', slotType: 'svg', chromaClean: false, poseCount: 4 },
+    'film-svg': { label: 'Vintage Film Roll', src: 'assets/frames/vintage-film-roll.svg', slotType: 'svg', chromaClean: false, poseCount: 4 },
+    'korean-sage-svg': { label: 'Korean Sage', src: 'assets/frames/korean-minimalist.svg', slotType: 'svg', chromaClean: false, poseCount: 4 },
+    'korean-cream-svg': { label: 'Korean Cream', src: 'assets/frames/korean-minimalist-cream.svg', slotType: 'svg', chromaClean: false, poseCount: 4 },
   };
 
   const FILTER_PRESETS = {
@@ -69,13 +125,25 @@
     'cool-y2k': { label: 'Cool Y2K', brightness: 105, contrast: 112, saturation: 115, warmth: 0, blur: 0, hue: 12 },
   };
 
-  const STEP_ORDER = ['home', 'flow', 'camera', 'frame', 'editor', 'gif', 'result'];
+  // Updated sequential flow: Frame selection comes BEFORE Camera!
+  const STEP_ORDER = ['home', 'flow', 'frame', 'camera', 'editor', 'gif', 'result'];
+  const ALL_VIEWS = [...STEP_ORDER, 'profile'];
 
   // --- Application State ---
   const state = {
     step: 'home',
     user: null,
     avatarColorChoice: '#ff85b3',
+    avatarColorPicked: false,
+    pendingStepAfterLogin: null,
+
+    // Frame & Layout (selected first before Camera)
+    layout: 'strip2x6',
+    frame: 'choco-bear',
+    koreanColor: '#C8D7C2',
+    cleanedFrames: {},
+    customFrameCanvas: null,
+    customFrameSlots: null,
 
     // Camera
     stream: null,
@@ -91,15 +159,7 @@
     soundEnabled: true,
     photos: [],
 
-    // Frame & Layout
-    layout: 'strip2x6',
-    frame: 'receipt',
-    koreanColor: '#C8D7C2',
-    cleanedFrames: {}, // cached offscreen canvases for 4 PNG frames
-    customFrameCanvas: null,
-    customFrameSlots: null,
-
-    // Manual Filter & Decorations
+    // Manual Filter & Decorations (Editor Stage)
     editorPreset: 'original',
     filters: {
       brightness: 100,
@@ -109,7 +169,7 @@
       blur: 0,
       hue: 0,
     },
-    stickers: [], // { id, emoji, x, y, size }
+    stickers: [],
     selectedStickerId: null,
     draggingStickerId: null,
     dragOffset: { x: 0, y: 0 },
@@ -128,10 +188,12 @@
     gifBlob: null,
     gifUrl: null,
 
-    // Result & History
+    // Result & Lightbox
     sessionId: '',
     finalStripDataUrl: '',
+    shareDownloadUrl: '',
     savedSessionFlag: false,
+    lightboxItem: null,
   };
 
   // --- DOM References ---
@@ -144,26 +206,44 @@
     soundToggleBtn: $('soundToggleBtn'),
     soundIcon: $('soundIcon'),
 
-    // Auth
+    // Navbar & Auth
+    navFlowLink: $('navFlowLink'),
+    navFrameLink: $('navFrameLink'),
+    navHistoryLink: $('navHistoryLink'),
     openLoginBtn: $('openLoginBtn'),
     authLoggedOut: $('authLoggedOut'),
     authLoggedIn: $('authLoggedIn'),
     userAvatar: $('userAvatar'),
     userNameLabel: $('userNameLabel'),
     historyCountBadge: $('historyCountBadge'),
-    openHistoryBtn: $('openHistoryBtn'),
+    openProfilePageBtn: $('openProfilePageBtn'),
     logoutBtn: $('logoutBtn'),
 
     // Home & Alur
-    goToFlowBtn: $('goToFlowBtn'),
-    resetHomeStripsBtn: $('resetHomeStripsBtn'),
-    homeInteractiveBoard: $('homeInteractiveBoard'),
+    homeStartPhotoBtn: $('homeStartPhotoBtn'),
+    quickEmailForm: $('quickEmailForm'),
+    quickEmailInput: $('quickEmailInput'),
+    quickEmailFeedback: $('quickEmailFeedback'),
+    flowStartPhotoBtn: $('flowStartPhotoBtn'),
+    flowLoginBtn: $('flowLoginBtn'),
     backToHomeFromFlowBtn: $('backToHomeFromFlowBtn'),
-    startNowGuestBtn: $('startNowGuestBtn'),
-    homeLoginBtn: $('homeLoginBtn'),
 
-    // Camera
+    // Frame (Step 3 - Before Camera)
+    frameCatalogGrid: $('frameCatalogGrid'),
+    koreanCustomThumbCanvas: $('koreanCustomThumbCanvas'),
+    koreanOptionsPanel: $('koreanOptionsPanel'),
+    koreanCustomColor: $('koreanCustomColor'),
+    customFrameUpload: $('customFrameUpload'),
+    customFrameName: $('customFrameName'),
+    clearCustomFrameBtn: $('clearCustomFrameBtn'),
+    framePreviewCanvas: $('framePreviewCanvas'),
+    frameCanvasWrapper: $('frameCanvasWrapper'),
+    backToFlowBtn: $('backToFlowBtn'),
+    toCameraStepBtn: $('toCameraStepBtn'),
+
+    // Camera (Step 4 - After Frame)
     shotProgress: $('shotProgress'),
+    activeFrameInfoBadge: $('activeFrameInfoBadge'),
     camStatusBadge: $('camStatusBadge'),
     cameraVideo: $('cameraVideo'),
     demoVideoCanvas: $('demoVideoCanvas'),
@@ -183,22 +263,10 @@
     startBoothLabel: $('startBoothLabel'),
     retakeAllBtn: $('retakeAllBtn'),
     thumbsGrid: $('thumbsGrid'),
-    toFrameStepBtn: $('toFrameStepBtn'),
-
-    // Frame
-    frameCatalogGrid: $('frameCatalogGrid'),
-    koreanCustomThumbCanvas: $('koreanCustomThumbCanvas'),
-    koreanOptionsPanel: $('koreanOptionsPanel'),
-    koreanCustomColor: $('koreanCustomColor'),
-    customFrameUpload: $('customFrameUpload'),
-    customFrameName: $('customFrameName'),
-    clearCustomFrameBtn: $('clearCustomFrameBtn'),
-    framePreviewCanvas: $('framePreviewCanvas'),
-    frameCanvasWrapper: $('frameCanvasWrapper'),
-    backToCameraBtn: $('backToCameraBtn'),
+    backToFrameFromCamBtn: $('backToFrameFromCamBtn'),
     toEditorStepBtn: $('toEditorStepBtn'),
 
-    // Editor
+    // Editor (Step 5)
     editorFilterPills: $('editorFilterPills'),
     resetFiltersBtn: $('resetFiltersBtn'),
     sliderBrightness: $('sliderBrightness'),
@@ -220,10 +288,10 @@
     showDateCheckbox: $('showDateCheckbox'),
     editorCanvas: $('editorCanvas'),
     editorCanvasWrapper: $('editorCanvasWrapper'),
-    backToFrameBtn: $('backToFrameBtn'),
+    backToCameraBtn: $('backToCameraBtn'),
     toGifStepBtn: $('toGifStepBtn'),
 
-    // GIF
+    // GIF (Step 6)
     gifFilterPills: $('gifFilterPills'),
     gifBrightnessSlider: $('gifBrightnessSlider'),
     gifContrastSlider: $('gifContrastSlider'),
@@ -234,7 +302,7 @@
     backToEditorBtn: $('backToEditorBtn'),
     toResultStepBtn: $('toResultStepBtn'),
 
-    // Result
+    // Result (Step 7)
     finalStripImg: $('finalStripImg'),
     finalGifImg: $('finalGifImg'),
     gifBuildStatus: $('gifBuildStatus'),
@@ -242,24 +310,43 @@
     downloadGifBtn: $('downloadGifBtn'),
     downloadWebmBtn: $('downloadWebmBtn'),
     qrCanvas: $('qrCanvas'),
+    qrLoadingBox: $('qrLoadingBox'),
     qrInfoText: $('qrInfoText'),
-    regenQrBtn: $('regenQrBtn'),
+    downloadQrBtn: $('downloadQrBtn'),
     copyShareLinkBtn: $('copyShareLinkBtn'),
+    toastBanner: $('toastBanner'),
     printPhotoBtn: $('printPhotoBtn'),
     retakeSessionBtn: $('retakeSessionBtn'),
     backToGifBtn: $('backToGifBtn'),
-    saveToHistoryManualBtn: $('saveToHistoryManualBtn'),
+    viewProfileHistoryBtn: $('viewProfileHistoryBtn'),
+
+    // Profile & History Dedicated Page
+    profileBackHomeBtn: $('profileBackHomeBtn'),
+    profilePageAvatar: $('profilePageAvatar'),
+    profilePageName: $('profilePageName'),
+    profilePageEmail: $('profilePageEmail'),
+    profilePageStats: $('profilePageStats'),
+    profileStartNewBtn: $('profileStartNewBtn'),
+    profileLogoutBtn: $('profileLogoutBtn'),
+    profileHistoryGrid: $('profileHistoryGrid'),
 
     // Modals & Print
     loginModal: $('loginModal'),
     closeLoginModalBtn: $('closeLoginModalBtn'),
+    loginSubtitleText: $('loginSubtitleText'),
     loginForm: $('loginForm'),
+    loginErrorMsg: $('loginErrorMsg'),
     loginNameInput: $('loginNameInput'),
     loginEmailInput: $('loginEmailInput'),
     avatarColorPicker: $('avatarColorPicker'),
-    historyModal: $('historyModal'),
-    closeHistoryModalBtn: $('closeHistoryModalBtn'),
-    historyList: $('historyList'),
+    lightboxModal: $('lightboxModal'),
+    closeLightboxBtn: $('closeLightboxBtn'),
+    lightboxStripImg: $('lightboxStripImg'),
+    lightboxGifBox: $('lightboxGifBox'),
+    lightboxGifImg: $('lightboxGifImg'),
+    lightboxDownloadPngBtn: $('lightboxDownloadPngBtn'),
+    lightboxDownloadGifBtn: $('lightboxDownloadGifBtn'),
+    lightboxPrintBtn: $('lightboxPrintBtn'),
     printStripImg: $('printStripImg'),
   };
 
@@ -280,6 +367,16 @@
   }
 
   function buildFilterString(f) {
+    if (!f) return 'none';
+    const isDefault =
+      f.brightness === 100 &&
+      f.contrast === 100 &&
+      f.saturation === 100 &&
+      f.warmth === 0 &&
+      f.blur === 0 &&
+      !f.hue;
+    if (isDefault) return 'none';
+
     const parts = [
       `brightness(${f.brightness}%)`,
       `contrast(${f.contrast}%)`,
@@ -302,8 +399,19 @@
     const r = parseInt(clean.slice(0, 2), 16);
     const g = parseInt(clean.slice(2, 4), 16);
     const b = parseInt(clean.slice(4, 6), 16);
-    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return lum < 0.45;
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.45;
+  }
+
+  function getActiveFrameLabel() {
+    if (state.customFrameCanvas) return 'Custom PNG';
+    if (state.frame === 'korean') return 'Korean Custom';
+    return FRAME_ASSETS[state.frame] ? FRAME_ASSETS[state.frame].label : 'Photo Strip';
+  }
+
+  function updateActiveFrameBadge() {
+    if (!dom.activeFrameInfoBadge) return;
+    const layoutLabel = state.layout === 'grid4r' ? 'Kartu 4R' : 'Strip';
+    dom.activeFrameInfoBadge.textContent = `Frame: ${getActiveFrameLabel()} • ${state.poseCount} Foto (${layoutLabel})`;
   }
 
   // --- Audio & Flash ---
@@ -333,7 +441,7 @@
       osc.start();
       osc.stop(audioCtx.currentTime + dur);
     } catch (_) {
-      // Audio blocked by browser policy
+      // Audio blocked
     }
   }
 
@@ -367,7 +475,7 @@
     dom.flashOverlay.classList.add('active');
   }
 
-  // --- Frame PNG Loader & Chroma-Green Cleaner ---
+  // --- Frame PNG/SVG Loader & Chroma-Green Cleaner ---
   function loadImage(src) {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -398,7 +506,7 @@
     return c;
   }
 
-  async function preloadPngFrames() {
+  async function preloadFrameAssets() {
     await Promise.all(
       Object.entries(FRAME_ASSETS).map(async ([key, meta]) => {
         try {
@@ -410,269 +518,7 @@
       })
     );
     renderKoreanCustomThumb();
-    renderHomeInteractiveShowcase();
     renderCompositeCanvas(dom.framePreviewCanvas, false);
-  }
-
-  // --- Sample Model Poses + Interactive Draggable Strips on Home ---
-  function createSampleModelPoses() {
-    const configs = [
-      { bg1: '#ffd4e5', bg2: '#fff0f6', hair: '#3b253f', top: '#ff80ab', skin: '#ffe0cc', pose: 'peace', label: 'POSE 1' },
-      { bg1: '#d8f0ff', bg2: '#f3e8ff', hair: '#4a312c', top: '#80d8ff', skin: '#ffdec8', pose: 'heart', label: 'POSE 2' },
-      { bg1: '#fff1c9', bg2: '#ffd9e8', hair: '#2e2236', top: '#b39ddb', skin: '#ffd8c2', pose: 'cool', label: 'POSE 3' },
-      { bg1: '#d6f5e3', bg2: '#e8efff', hair: '#54382c', top: '#ffab91', skin: '#ffe2ce', pose: 'wink', label: 'POSE 4' },
-    ];
-
-    return configs.map((cfg) => {
-      const c = document.createElement('canvas');
-      c.width = 440;
-      c.height = 300;
-      const ctx = c.getContext('2d');
-
-      // Studio backdrop
-      const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
-      grad.addColorStop(0, cfg.bg1);
-      grad.addColorStop(1, cfg.bg2);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, c.width, c.height);
-
-      // Soft studio circle spotlight
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.beginPath();
-      ctx.arc(220, 140, 125, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Hair back
-      ctx.fillStyle = cfg.hair;
-      ctx.beginPath();
-      ctx.ellipse(220, 128, 72, 82, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Outfit / shoulders
-      ctx.fillStyle = cfg.top;
-      ctx.strokeStyle = '#38254a';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.ellipse(220, 275, 96, 72, 0, Math.PI, 0, false);
-      ctx.fill();
-      ctx.stroke();
-
-      // Neck & Head
-      ctx.fillStyle = cfg.skin;
-      ctx.fillRect(202, 180, 36, 35);
-      ctx.beginPath();
-      ctx.arc(220, 134, 58, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Bangs
-      ctx.fillStyle = cfg.hair;
-      ctx.beginPath();
-      ctx.arc(220, 114, 58, Math.PI * 1.05, Math.PI * 1.95);
-      ctx.fill();
-
-      // Cheeks
-      ctx.fillStyle = 'rgba(255, 110, 155, 0.45)';
-      ctx.beginPath();
-      ctx.ellipse(190, 148, 11, 6, 0, 0, Math.PI * 2);
-      ctx.ellipse(250, 148, 11, 6, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Eyes & expression per pose
-      ctx.fillStyle = '#2d1c3a';
-      ctx.strokeStyle = '#2d1c3a';
-      ctx.lineWidth = 3.5;
-
-      if (cfg.pose === 'cool') {
-        // Sunglasses
-        ctx.fillStyle = '#241830';
-        ctx.fillRect(182, 120, 32, 20);
-        ctx.fillRect(226, 120, 32, 20);
-        ctx.fillRect(214, 126, 12, 4);
-      } else if (cfg.pose === 'wink') {
-        ctx.beginPath();
-        ctx.arc(198, 132, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(234, 133);
-        ctx.quadraticCurveTo(243, 125, 252, 133);
-        ctx.stroke();
-      } else {
-        ctx.beginPath();
-        ctx.arc(198, 132, 5.5, 0, Math.PI * 2);
-        ctx.arc(242, 132, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(196, 130, 2, 0, Math.PI * 2);
-        ctx.arc(240, 130, 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Smile
-      ctx.strokeStyle = '#2d1c3a';
-      ctx.beginPath();
-      ctx.arc(220, 150, 13, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-
-      // Cute hand gesture / prop badge
-      ctx.font = '42px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      const prop = cfg.pose === 'peace' ? '✌️' : cfg.pose === 'heart' ? '🫶' : cfg.pose === 'cool' ? '✨' : '🎀';
-      ctx.fillText(prop, cfg.pose === 'peace' ? 142 : 298, 224);
-
-      return c;
-    });
-  }
-
-  let topSampleZ = 10;
-
-  function layoutHomeStripsNeatly() {
-    if (!dom.homeInteractiveBoard) return;
-    const items = Array.from(dom.homeInteractiveBoard.querySelectorAll('.sample-strip-item'));
-    const boardW = dom.homeInteractiveBoard.clientWidth || 900;
-    const cardW = items[0] ? items[0].offsetWidth || 158 : 158;
-    const count = items.length;
-    const angles = [-6, 3, -3, 5, -4, 4];
-
-    if (boardW < 640) {
-      // Compact 2-row grid positions on narrow mobile
-      const cols = 2;
-      const gapX = Math.max(12, Math.floor((boardW - cols * cardW) / 3));
-      items.forEach((el, i) => {
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        const x = gapX + col * (cardW + gapX);
-        const y = 16 + row * 410;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        el.dataset.baseRot = String(angles[i % angles.length]);
-        el.style.transform = `rotate(${angles[i % angles.length]}deg)`;
-      });
-      dom.homeInteractiveBoard.style.minHeight = `${Math.ceil(count / 2) * 425 + 24}px`;
-    } else {
-      const usableW = Math.max(300, boardW - cardW - 36);
-      const stepX = count > 1 ? usableW / (count - 1) : 0;
-      items.forEach((el, i) => {
-        const x = Math.round(18 + i * stepX);
-        const y = i % 2 === 0 ? 26 : 56;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        el.dataset.baseRot = String(angles[i % angles.length]);
-        el.style.transform = `rotate(${angles[i % angles.length]}deg)`;
-      });
-      dom.homeInteractiveBoard.style.minHeight = '520px';
-    }
-  }
-
-  function renderHomeInteractiveShowcase() {
-    if (!dom.homeInteractiveBoard) return;
-    const poses = createSampleModelPoses();
-    const showcaseFrames = ['receipt', 'coquette', 'y2k', 'newspaper', 'film-svg', 'y2k-svg'];
-    dom.homeInteractiveBoard.innerHTML = '';
-
-    showcaseFrames.forEach((frameKey) => {
-      const meta = FRAME_ASSETS[frameKey];
-      const item = document.createElement('div');
-      item.className = 'sample-strip-item';
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 240;
-      canvas.height = 720;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(240 / 600, 720 / 1800);
-
-      const slots = meta.slotType === 'svg' ? SVG_SLOTS_2X6 : PNG_SLOTS_2X6;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, 600, 1800);
-
-      slots.forEach((slot, idx) => {
-        ctx.save();
-        drawRoundedRect(ctx, slot.x, slot.y, slot.w, slot.h, 4);
-        ctx.clip();
-        drawImageCover(ctx, poses[idx % poses.length], slot.x, slot.y, slot.w, slot.h);
-        ctx.restore();
-      });
-
-      if (state.cleanedFrames[frameKey]) {
-        ctx.drawImage(state.cleanedFrames[frameKey], 0, 0, 600, 1800);
-      }
-
-      const metaBar = document.createElement('div');
-      metaBar.className = 'sample-strip-meta';
-      const label = document.createElement('span');
-      label.className = 'sample-strip-label';
-      label.textContent = meta.label;
-
-      const tryBtn = document.createElement('button');
-      tryBtn.type = 'button';
-      tryBtn.className = 'sample-try-btn';
-      tryBtn.textContent = 'Pakai';
-      tryBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-      tryBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        selectFrameOption(frameKey);
-        goToStep('flow');
-      });
-
-      metaBar.append(label, tryBtn);
-      item.append(canvas, metaBar);
-
-      // 3D tilt on hover + free drag on touch/mouse
-      let dragging = false;
-      let startX = 0;
-      let startY = 0;
-      let origLeft = 0;
-      let origTop = 0;
-
-      item.addEventListener('pointermove', (e) => {
-        if (dragging) {
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-          const maxLeft = Math.max(0, dom.homeInteractiveBoard.clientWidth - item.offsetWidth);
-          const maxTop = Math.max(0, dom.homeInteractiveBoard.clientHeight - item.offsetHeight);
-          item.style.left = `${Math.max(0, Math.min(maxLeft, origLeft + dx))}px`;
-          item.style.top = `${Math.max(0, Math.min(maxTop, origTop + dy))}px`;
-          return;
-        }
-        const rect = item.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        item.style.transform = `perspective(700px) rotateX(${(-ny * 14).toFixed(1)}deg) rotateY(${(nx * 16).toFixed(1)}deg) scale(1.05)`;
-      });
-
-      item.addEventListener('pointerleave', () => {
-        if (!dragging) {
-          item.style.transform = `rotate(${item.dataset.baseRot || 0}deg)`;
-        }
-      });
-
-      item.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        topSampleZ += 1;
-        item.style.zIndex = String(topSampleZ);
-        item.classList.add('is-dragging');
-        startX = e.clientX;
-        startY = e.clientY;
-        origLeft = parseFloat(item.style.left) || 0;
-        origTop = parseFloat(item.style.top) || 0;
-        item.style.transform = 'scale(1.06) rotate(0deg)';
-        item.setPointerCapture(e.pointerId);
-      });
-
-      const stopDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        item.classList.remove('is-dragging');
-        item.style.transform = `rotate(${item.dataset.baseRot || 0}deg)`;
-      };
-      item.addEventListener('pointerup', stopDrag);
-      item.addEventListener('pointercancel', stopDrag);
-
-      dom.homeInteractiveBoard.appendChild(item);
-    });
-
-    layoutHomeStripsNeatly();
   }
 
   function renderKoreanCustomThumb() {
@@ -683,7 +529,7 @@
     const darkBg = isDarkHex(bg);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, c.width, c.height);
-    ctx.strokeStyle = darkBg ? 'rgba(255,255,255,0.45)' : 'rgba(56,37,74,0.35)';
+    ctx.strokeStyle = darkBg ? 'rgba(255,255,255,0.45)' : 'rgba(122,22,36,0.35)';
     ctx.lineWidth = 2;
     ctx.strokeRect(5, 5, c.width - 10, c.height - 10);
 
@@ -693,10 +539,19 @@
       ctx.strokeRect(10, 22 + i * 74, c.width - 20, 66);
     }
 
-    ctx.fillStyle = darkBg ? '#ffffff' : '#2c2a29';
-    ctx.font = 'bold 9px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = darkBg ? '#ffffff' : '#7A1624';
+    ctx.font = 'bold 9px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('CUSTOM', c.width / 2, c.height - 20);
+  }
+
+  function syncPoseCountButtons(count) {
+    state.poseCount = count;
+    state.photos = state.photos.slice(0, state.poseCount);
+    document.querySelectorAll('[data-pose-count]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.poseCount) === state.poseCount);
+    });
+    renderPoseSlotsUI(-1);
   }
 
   function selectFrameOption(frameKey) {
@@ -709,10 +564,16 @@
       c.classList.toggle('active', c.dataset.frame === frameKey);
     });
     dom.koreanOptionsPanel.classList.toggle('hidden', state.frame !== 'korean');
+
+    const assetMeta = FRAME_ASSETS[frameKey];
+    if (assetMeta && assetMeta.poseCount && state.layout === 'strip2x6') {
+      syncPoseCountButtons(assetMeta.poseCount);
+    }
+
+    updateActiveFrameBadge();
     renderCompositeCanvas(dom.framePreviewCanvas, false);
   }
 
-  // Auto-detect transparent slots on user-uploaded custom PNG
   function detectTransparentSlots(canvas) {
     const w = canvas.width;
     const h = canvas.height;
@@ -752,7 +613,7 @@
     return slots.length >= 2 ? slots : null;
   }
 
-  // --- Navigation & Step Management ---
+  // --- Navigation & Step Management (Strict Login Gate — No Guest Mode) ---
   function allPosesCaptured() {
     return (
       state.photos.length === state.poseCount &&
@@ -760,11 +621,36 @@
     );
   }
 
-  function goToStep(stepName) {
-    if (!STEP_ORDER.includes(stepName)) return;
+  function updateStepNavAccessibility() {
+    const curIdx = STEP_ORDER.indexOf(state.step);
+    const loggedIn = Boolean(state.user);
+    const hasPhotos = allPosesCaptured();
 
-    // Require photos before steps 4..7 (frame, editor, gif, result)
-    if (STEP_ORDER.indexOf(stepName) >= 3 && !allPosesCaptured()) {
+    dom.stepNav.querySelectorAll('.step-pill').forEach((pill) => {
+      const target = pill.dataset.step;
+      const idx = STEP_ORDER.indexOf(target);
+      pill.classList.toggle('active', target === state.step);
+      pill.classList.toggle('completed', curIdx >= 0 && idx < curIdx);
+
+      // Step 3 (frame) and Step 4 (camera) require login; Steps 5-7 also require all poses captured
+      const needsLogin = idx >= 2 && !loggedIn;
+      const needsPhotos = idx >= 4 && !hasPhotos;
+      pill.disabled = needsLogin || needsPhotos;
+    });
+  }
+
+  function goToStep(stepName) {
+    if (!ALL_VIEWS.includes(stepName)) return;
+
+    // Require email login for frame, camera, editor, gif, result, and profile
+    if (stepName !== 'home' && stepName !== 'flow' && !state.user) {
+      state.pendingStepAfterLogin = stepName === 'profile' ? 'profile' : 'frame';
+      openLoginModal('Silakan masuk dengan email terlebih dahulu untuk memulai sesi foto.');
+      return;
+    }
+
+    // Require captured poses before editor, gif, result
+    if (['editor', 'gif', 'result'].includes(stepName) && !allPosesCaptured()) {
       stepName = 'camera';
     }
 
@@ -773,67 +659,74 @@
       el.classList.toggle('active', el.id === `stage-${stepName}`);
     });
 
-    const curIdx = STEP_ORDER.indexOf(stepName);
-    dom.stepNav.querySelectorAll('.step-pill').forEach((pill) => {
-      const idx = STEP_ORDER.indexOf(pill.dataset.step);
-      pill.classList.toggle('active', pill.dataset.step === stepName);
-      pill.classList.toggle('completed', idx < curIdx);
-      pill.disabled = idx >= 3 && !allPosesCaptured();
-    });
+    updateStepNavAccessibility();
 
-    if (stepName === 'home') {
-      requestAnimationFrame(() => layoutHomeStripsNeatly());
-    }
-
-    // Stop GIF loop when leaving GIF step
     if (stepName !== 'gif') {
       stopGifPreviewLoop();
     }
 
-    if (stepName === 'camera') {
+    if (stepName === 'frame') {
+      renderCompositeCanvas(dom.framePreviewCanvas, false);
+    } else if (stepName === 'camera') {
+      updateActiveFrameBadge();
       if (!state.cameraReady) {
         startCamera();
       }
       renderPoseSlotsUI();
-    } else if (stepName === 'frame') {
-      renderCompositeCanvas(dom.framePreviewCanvas, false);
     } else if (stepName === 'editor') {
       renderCompositeCanvas(dom.editorCanvas, true);
     } else if (stepName === 'gif') {
       startGifPreviewLoop();
     } else if (stepName === 'result') {
       buildFinalOutputs();
+    } else if (stepName === 'profile') {
+      renderProfilePage();
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // --- Auth & History ---
+  // --- Auth & Dedicated Profile + History Page ---
   async function refreshAuthUI() {
     state.user = window.BoothStorage.getUser();
     if (state.user) {
       dom.authLoggedOut.classList.add('hidden');
       dom.authLoggedIn.classList.remove('hidden');
-      dom.userAvatar.textContent = (state.user.name[0] || 'U').toUpperCase();
+      dom.userAvatar.textContent = (state.user.name[0] || 'C').toUpperCase();
       dom.userAvatar.style.background = state.user.avatarColor || '#ff85b3';
       dom.userNameLabel.textContent = state.user.name;
+      if (dom.flowLoginBtn) dom.flowLoginBtn.classList.add('hidden');
+
       const items = await window.BoothStorage.listSessions(state.user.email);
       dom.historyCountBadge.textContent = String(items.length);
-      dom.saveToHistoryManualBtn.classList.add('hidden');
     } else {
       dom.authLoggedOut.classList.remove('hidden');
       dom.authLoggedIn.classList.add('hidden');
+      if (dom.flowLoginBtn) dom.flowLoginBtn.classList.remove('hidden');
     }
+    updateStepNavAccessibility();
   }
 
-  async function renderHistoryModal() {
-    if (!state.user) return;
+  async function renderProfilePage() {
+    if (!state.user) {
+      goToStep('home');
+      openLoginModal('Silakan masuk dengan email untuk membuka halaman Profil & Riwayat Foto.');
+      return;
+    }
+
     const items = await window.BoothStorage.listSessions(state.user.email);
     dom.historyCountBadge.textContent = String(items.length);
-    dom.historyList.innerHTML = '';
 
+    dom.profilePageAvatar.textContent = (state.user.name[0] || 'C').toUpperCase();
+    dom.profilePageAvatar.style.background = state.user.avatarColor || '#ff85b3';
+    dom.profilePageName.textContent = state.user.name;
+    dom.profilePageEmail.textContent = state.user.email;
+    dom.profilePageStats.textContent = `${items.length} foto tersimpan`;
+
+    dom.profileHistoryGrid.innerHTML = '';
     if (items.length === 0) {
-      dom.historyList.innerHTML = '<p class="helper-text">Belum ada foto tersimpan. Selesaikan satu sesi foto dan foto strip akan otomatis tersimpan di sini!</p>';
+      dom.profileHistoryGrid.innerHTML =
+        '<p class="helper-text">Belum ada foto tersimpan untuk akun email ini. Selesaikan satu sesi foto dan hasilmu akan tersimpan otomatis di sini!</p>';
       return;
     }
 
@@ -843,7 +736,7 @@
 
       const img = document.createElement('img');
       img.src = item.stripDataUrl;
-      img.alt = item.frameName || 'Photo Strip';
+      img.alt = item.frameName || 'Photo Strip CuteBooth';
 
       const meta = document.createElement('div');
       meta.className = 'history-meta';
@@ -856,40 +749,77 @@
       const actions = document.createElement('div');
       actions.className = 'history-actions';
 
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'icon-chip';
+      viewBtn.textContent = '👁 Lihat';
+      viewBtn.addEventListener('click', () => openLightbox(item));
+
       const dlPng = document.createElement('button');
       dlPng.type = 'button';
       dlPng.className = 'icon-chip';
       dlPng.textContent = '⬇ PNG';
-      dlPng.addEventListener('click', () => triggerDownload(item.stripDataUrl, `dinibooth-${item.id}.png`));
+      dlPng.addEventListener('click', () => triggerDownload(item.stripDataUrl, `cutebooth-${item.id}.png`));
 
-      actions.appendChild(dlPng);
+      actions.append(viewBtn, dlPng);
 
       if (item.gifDataUrl) {
         const dlGif = document.createElement('button');
         dlGif.type = 'button';
         dlGif.className = 'icon-chip';
         dlGif.textContent = '⬇ GIF';
-        dlGif.addEventListener('click', () => triggerDownload(item.gifDataUrl, `dinibooth-${item.id}.gif`));
+        dlGif.addEventListener('click', () => triggerDownload(item.gifDataUrl, `cutebooth-${item.id}.gif`));
         actions.appendChild(dlGif);
       }
+
+      const printBtn = document.createElement('button');
+      printBtn.type = 'button';
+      printBtn.className = 'icon-chip';
+      printBtn.textContent = '🖨 Cetak';
+      printBtn.addEventListener('click', () => printStripDataUrl(item.stripDataUrl, item.layoutType));
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'icon-chip';
-      delBtn.textContent = '🗑️';
-      delBtn.title = 'Hapus dari riwayat';
+      delBtn.textContent = '🗑️ Hapus';
       delBtn.addEventListener('click', async () => {
-        await window.BoothStorage.deleteSession(item.id);
-        renderHistoryModal();
+        await window.BoothStorage.deleteSession(item.id, state.user.email);
+        await renderProfilePage();
       });
-      actions.appendChild(delBtn);
 
+      actions.append(printBtn, delBtn);
       card.append(img, meta, actions);
-      dom.historyList.appendChild(card);
+      dom.profileHistoryGrid.appendChild(card);
     });
   }
 
-  // --- Camera Engine ---
+  function openLightbox(item) {
+    state.lightboxItem = item;
+    dom.lightboxStripImg.src = item.stripDataUrl;
+    if (item.gifDataUrl) {
+      dom.lightboxGifImg.src = item.gifDataUrl;
+      dom.lightboxGifBox.classList.remove('hidden');
+      dom.lightboxDownloadGifBtn.classList.remove('hidden');
+    } else {
+      dom.lightboxGifBox.classList.add('hidden');
+      dom.lightboxDownloadGifBtn.classList.add('hidden');
+    }
+    dom.lightboxModal.classList.remove('hidden');
+  }
+
+  function closeLightbox() {
+    dom.lightboxModal.classList.add('hidden');
+    state.lightboxItem = null;
+  }
+
+  function printStripDataUrl(dataUrl, layoutType) {
+    if (!dataUrl) return;
+    document.body.classList.toggle('print-layout-4r', layoutType === 'grid4r');
+    dom.printStripImg.src = dataUrl;
+    window.print();
+  }
+
+  // --- Camera Engine (with Simulation fallback if hardware webcam absent) ---
   async function startCamera() {
     stopDemoCamera();
     if (state.stream) {
@@ -898,7 +828,7 @@
     }
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showCameraPrompt('Browser tidak mendukung WebRTC getUserMedia (memerlukan HTTPS atau localhost). Gunakan Mode Demo untuk mencoba semua fitur!');
+      showCameraPrompt('Browser tidak mendukung WebRTC getUserMedia (memerlukan HTTPS atau localhost). Gunakan kamera simulasi jika perangkat tanpa webcam.');
       return;
     }
 
@@ -930,8 +860,8 @@
     } catch (err) {
       const msg =
         err && err.name === 'NotAllowedError'
-          ? 'Izin kamera ditolak. Beri izin kamera di browser atau coba Mode Demo.'
-          : 'Kamera tidak ditemukan / sedang dipakai aplikasi lain. Silakan klik Mode Demo untuk uji coba penuh!';
+          ? 'Izin kamera ditolak. Beri izin kamera di browser atau gunakan kamera simulasi.'
+          : 'Webcam tidak ditemukan / sedang dipakai aplikasi lain. Silakan pakai kamera simulasi untuk lanjut memotret!';
       showCameraPrompt(msg);
     } finally {
       dom.enableCameraBtn.disabled = false;
@@ -957,8 +887,8 @@
     dom.cameraVideo.classList.add('hidden');
     dom.demoVideoCanvas.classList.remove('hidden');
     dom.cameraPrompt.classList.add('hidden');
-    dom.vfRec.textContent = '● DEMO';
-    dom.camStatusBadge.textContent = 'Mode Demo aktif! Klik Mulai Foto ✨';
+    dom.vfRec.textContent = '● SIMULASI';
+    dom.camStatusBadge.textContent = 'Kamera simulasi aktif! Klik Mulai Foto ✨';
 
     const ctx = dom.demoVideoCanvas.getContext('2d');
     const w = dom.demoVideoCanvas.width;
@@ -968,9 +898,9 @@
       if (!state.demoMode) return;
       const t = ts * 0.0016;
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#ffd8eb');
-      grad.addColorStop(0.5, '#e6dcff');
-      grad.addColorStop(1, '#c7f3ff');
+      grad.addColorStop(0, '#ffd6e3');
+      grad.addColorStop(0.5, '#fff9f5');
+      grad.addColorStop(1, '#c5cbff');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
@@ -979,17 +909,17 @@
         const by = 110 + Math.cos(t * 1.1 + i) * 45 + (i % 2) * 190;
         ctx.beginPath();
         ctx.arc(bx, by, 24 + (i % 3) * 8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.42)';
+        ctx.fillStyle = 'rgba(255,255,255,0.48)';
         ctx.fill();
       }
 
       const cx = w / 2;
       const cy = h / 2 + 12 + Math.sin(t * 2) * 8;
-      ctx.strokeStyle = '#523b69';
+      ctx.strokeStyle = '#7A1624';
       ctx.lineWidth = 5;
 
       // Shoulders
-      ctx.fillStyle = '#ff99c4';
+      ctx.fillStyle = '#fbb69b';
       ctx.beginPath();
       ctx.ellipse(cx, cy + 130, 114, 82, 0, Math.PI, 0, false);
       ctx.fill();
@@ -1003,13 +933,13 @@
       ctx.stroke();
 
       // Blush & eyes
-      ctx.fillStyle = 'rgba(255,122,168,0.5)';
+      ctx.fillStyle = 'rgba(214, 40, 40, 0.25)';
       ctx.beginPath();
       ctx.ellipse(cx - 40, cy + 6, 15, 9, 0, 0, Math.PI * 2);
       ctx.ellipse(cx + 40, cy + 6, 15, 9, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#38254a';
+      ctx.fillStyle = '#7A1624';
       ctx.beginPath();
       ctx.arc(cx - 26, cy - 16, 7.5, 0, Math.PI * 2);
       ctx.arc(cx + 26, cy - 16, 7.5, 0, Math.PI * 2);
@@ -1020,17 +950,17 @@
       ctx.stroke();
 
       // Bow
-      ctx.fillStyle = '#ff6da8';
+      ctx.fillStyle = '#d62828';
       ctx.beginPath();
       ctx.ellipse(cx - 20, cy - 90, 18, 11, -0.25, 0, Math.PI * 2);
       ctx.ellipse(cx + 20, cy - 90, 18, 11, 0.25, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(82,59,105,0.72)';
-      ctx.font = 'bold 18px "Trebuchet MS", sans-serif';
+      ctx.fillStyle = 'rgba(122,22,36,0.72)';
+      ctx.font = 'bold 18px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('DEMO POSE PREVIEW ✿', cx, h - 22);
+      ctx.fillText('CUTEBOOTH SIMULASI ✿', cx, h - 22);
 
       state.demoRafId = requestAnimationFrame(loop);
     }
@@ -1060,29 +990,43 @@
     dom.mirrorToggleBtn.textContent = state.mirrored ? '🪞 Mirror ON' : '🪞 Mirror OFF';
   }
 
+  /**
+   * CRITICAL FIX: Apply BOTH mirror transform AND the active live camera filter
+   * (`ctx.filter`) directly before `ctx.drawImage(...)` so the captured photo
+   * permanently retains the chosen live filter!
+   */
   function captureRawPoseCanvas() {
     const src = state.demoMode ? dom.demoVideoCanvas : dom.cameraVideo;
     const w = state.demoMode ? src.width : src.videoWidth || 640;
     const h = state.demoMode ? src.height : src.videoHeight || 480;
+    const preset = FILTER_PRESETS[state.camFilter] || FILTER_PRESETS.original;
+    const filterCss = buildFilterString(preset);
 
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
     const ctx = c.getContext('2d');
+    const canCss = supportsCanvasFilter();
 
     ctx.save();
     if (state.mirrored) {
       ctx.translate(w, 0);
       ctx.scale(-1, 1);
     }
+    if (canCss) {
+      ctx.filter = filterCss;
+    }
     ctx.drawImage(src, 0, 0, w, h);
     ctx.restore();
+
+    if (!canCss && state.camFilter !== 'original') {
+      applyPixelFilterFallback(ctx, w, h, preset);
+    }
     return c;
   }
 
   // --- Camera Slots & Countdown ---
   function renderPoseSlotsUI(activeSlot = -1) {
-    // Progress dots
     dom.shotProgress.innerHTML = '';
     dom.thumbsGrid.innerHTML = '';
 
@@ -1127,16 +1071,12 @@
 
     dom.startBoothBtn.disabled = state.isCapturing;
     dom.retakeAllBtn.disabled = state.isCapturing || doneCount === 0;
-    dom.toFrameStepBtn.disabled = state.isCapturing || !complete;
+    dom.toEditorStepBtn.disabled = state.isCapturing || !complete;
     dom.startBoothLabel.textContent = complete
       ? `Foto Ulang (${state.poseCount} Pose)`
       : `Mulai Foto (${state.poseCount} Pose)`;
 
-    // Update step nav accessibility
-    dom.stepNav.querySelectorAll('.step-pill').forEach((pill) => {
-      const idx = STEP_ORDER.indexOf(pill.dataset.step);
-      pill.disabled = idx >= 3 && !complete;
-    });
+    updateStepNavAccessibility();
   }
 
   async function runCountdown(seconds, subText) {
@@ -1188,7 +1128,7 @@
           await sleep(750);
         }
       }
-      dom.camStatusBadge.textContent = 'Semua pose selesai! Klik "Lanjut Pilih Frame →" ✨';
+      dom.camStatusBadge.textContent = 'Semua pose selesai! Klik "Lanjut Edit Foto →" ✨';
     } finally {
       state.isCapturing = false;
       renderPoseSlotsUI(-1);
@@ -1259,6 +1199,9 @@
   }
 
   function renderFilteredPhotoBuffer(rawCanvas, filterObj) {
+    const filterStr = buildFilterString(filterObj);
+    if (filterStr === 'none') return rawCanvas;
+
     const out = document.createElement('canvas');
     out.width = rawCanvas.width;
     out.height = rawCanvas.height;
@@ -1266,7 +1209,7 @@
     const canCss = supportsCanvasFilter();
 
     if (canCss) {
-      ctx.filter = buildFilterString(filterObj);
+      ctx.filter = filterStr;
       ctx.drawImage(rawCanvas, 0, 0);
       ctx.filter = 'none';
     } else {
@@ -1316,17 +1259,13 @@
     const ink = darkBg ? '#F7F5F0' : '#2C2A29';
     const subInk = darkBg ? 'rgba(247,245,240,0.72)' : 'rgba(44,42,41,0.68)';
 
-    // Draw background with cutout holes using evenodd path
     ctx.save();
     ctx.fillStyle = bg;
     ctx.beginPath();
     ctx.rect(0, 0, w, h);
-    slots.forEach((s) => {
-      ctx.rect(s.x, s.y, s.w, s.h);
-    });
+    slots.forEach((s) => ctx.rect(s.x, s.y, s.w, s.h));
     ctx.fill('evenodd');
 
-    // Minimal studio border & header
     ctx.strokeStyle = subInk;
     ctx.lineWidth = w === 1200 ? 3 : 1.8;
     ctx.strokeRect(24, 24, w - 48, h - 48);
@@ -1334,17 +1273,17 @@
     ctx.fillStyle = ink;
     ctx.textAlign = 'center';
     if (w === 1200) {
-      ctx.font = 'bold 46px "Trebuchet MS", Arial, sans-serif';
-      ctx.fillText('SEOUL STUDIO • 4R', w / 2, 120);
-      ctx.font = '24px "Trebuchet MS", Arial, sans-serif';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.fillText('CUTEBOOTH • 4R', w / 2, 120);
+      ctx.font = '24px sans-serif';
       ctx.fillStyle = subInk;
       ctx.fillText('MINIMALIST EDITION', w / 2, 165);
     } else {
-      ctx.font = '600 18px "Trebuchet MS", Arial, sans-serif';
-      ctx.fillText('SEOUL STUDIO 4CUT', w / 2, 74);
-      ctx.font = 'bold 28px "Trebuchet MS", Arial, sans-serif';
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText('CUTEBOOTH 4CUT', w / 2, 74);
+      ctx.font = 'bold 28px sans-serif';
       ctx.fillText('PHOTOMATIC', w / 2, h - 135);
-      ctx.font = '15px "Trebuchet MS", Arial, sans-serif';
+      ctx.font = '15px sans-serif';
       ctx.fillStyle = subInk;
       ctx.fillText('MINIMALIST EDITION', w / 2, h - 104);
     }
@@ -1355,15 +1294,19 @@
     const w = 1200;
     const h = 1800;
     const palettes = {
-      receipt: { bg: '#F5F3EE', ink: '#1E1E1E', accent: '#1E1E1E', title: '★ SNAP RECEIPT ★', sub: 'SELF-PHOTO STUDIO • 4R COPY' },
+      'choco-bear': { bg: '#4E342E', ink: '#FFF8F0', accent: '#D7CCC8', title: '🧸 CHOCO BEAR 🧸', sub: 'CUTEBOOTH • 4R EDITION' },
+      'airmail-memories': { bg: '#F4EFE6', ink: '#1D3557', accent: '#D62828', title: '✈ AIRMAIL MEMORIES', sub: 'A DAY TO REMEMBER • 4R' },
+      'burgundy-ticket': { bg: '#6B0F1A', ink: '#FFF8F0', accent: '#F3C6C6', title: 'CAPTURING MOMENTS', sub: 'ADMIT ONE • 4R EDITION' },
+      'hollywood-film': { bg: '#8B0000', ink: '#FFF8F0', accent: '#FFD166', title: '★ HOLLYWOOD FILM ★', sub: 'ADMIT ONE • 4R EDITION' },
+      receipt: { bg: '#F5F3EE', ink: '#1E1E1E', accent: '#1E1E1E', title: '★ SNAP RECEIPT ★', sub: 'CUTEBOOTH STUDIO • 4R COPY' },
       coquette: { bg: '#FFE8F0', ink: '#A83862', accent: '#FF7DA8', title: '🎀 Sweet Memories 🎀', sub: 'COQUETTE EDITION • 4R' },
-      y2k: { bg: '#D6ECFF', ink: '#3B2B5E', accent: '#FF7EC4', title: '★ KAWAII_BOOTH.EXE ★', sub: 'Y2K CYBER CHROME • 4R' },
+      y2k: { bg: '#D6ECFF', ink: '#3B2B5E', accent: '#FF7EC4', title: '★ CUTE_BOOTH.EXE ★', sub: 'Y2K CYBER CHROME • 4R' },
       newspaper: { bg: '#EAE4D7', ink: '#1D1C1A', accent: '#C42828', title: 'THE DAILY SNAP', sub: 'SPECIAL 4R EDITION • VOL. 2026' },
       'coquette-svg': { bg: '#FFD6E0', ink: '#C93B6B', accent: '#FF85B0', title: '♡ sweet memories ♡', sub: 'COQUETTE LACE • 4R' },
-      'y2k-svg': { bg: '#A0E7E5', ink: '#4D3B6B', accent: '#FF7EB6', title: '★ Y2K PIXEL KAWAII ★', sub: 'SUPER CUTE 4R EDITION' },
+      'y2k-svg': { bg: '#A0E7E5', ink: '#4D3B6B', accent: '#FF7EB6', title: '★ Y2K PIXEL KAWAII ★', sub: 'CUTEBOOTH 4R EDITION' },
       'film-svg': { bg: '#181818', ink: '#FF8C42', accent: '#FF8C42', title: '35mm PHOTO ROLL', sub: 'KODAK 400 • 4R PRINT' },
-      'korean-sage-svg': { bg: '#C8D7C2', ink: '#2E3A2C', accent: '#4D5E4A', title: 'PHOTOMATIC', sub: 'SEOUL SAGE • 4R EDITION' },
-      'korean-cream-svg': { bg: '#FAF5EB', ink: '#463E34', accent: '#8C7E6A', title: 'PHOTOMATIC', sub: 'SEOUL CREAM • 4R EDITION' },
+      'korean-sage-svg': { bg: '#C8D7C2', ink: '#2E3A2C', accent: '#4D5E4A', title: 'CUTEBOOTH', sub: 'SAGE MINIMAL • 4R' },
+      'korean-cream-svg': { bg: '#FAF5EB', ink: '#463E34', accent: '#8C7E6A', title: 'CUTEBOOTH', sub: 'CREAM MINIMAL • 4R' },
     };
     const p = palettes[state.frame] || palettes.receipt;
 
@@ -1374,33 +1317,43 @@
     slots.forEach((s) => ctx.rect(s.x, s.y, s.w, s.h));
     ctx.fill('evenodd');
 
-    // Outer double border
     ctx.strokeStyle = p.accent;
     ctx.lineWidth = 6;
     ctx.strokeRect(28, 28, w - 56, h - 56);
 
-    // Slot borders
     ctx.lineWidth = 4;
     ctx.strokeStyle = p.ink;
     slots.forEach((s) => ctx.strokeRect(s.x, s.y, s.w, s.h));
 
-    // Masthead
     ctx.fillStyle = p.ink;
     ctx.textAlign = 'center';
     ctx.font = state.frame === 'coquette' ? 'italic bold 56px Georgia, serif' : 'bold 54px "Courier New", monospace';
     ctx.fillText(p.title, w / 2, 128);
-    ctx.font = 'bold 22px "Trebuchet MS", sans-serif';
+    ctx.font = 'bold 22px sans-serif';
     ctx.fillStyle = p.accent;
     ctx.fillText(p.sub, w / 2, 178);
 
-    // Footer bar
     ctx.fillStyle = p.ink;
     ctx.font = 'bold 28px "Courier New", monospace';
-    ctx.fillText('THANK YOU FOR THE MEMORIES ♡', w / 2, h - 140);
+    ctx.fillText('CUTEBOOTH MEMORIES ♡', w / 2, h - 140);
     ctx.restore();
   }
 
   // --- Master Canvas Compositor ---
+  function getActiveDimensions() {
+    if (state.customFrameCanvas) {
+      return { w: state.customFrameCanvas.width, h: state.customFrameCanvas.height };
+    }
+    if (state.layout === 'grid4r') {
+      return DIMENSIONS.grid4r;
+    }
+    const assetMeta = FRAME_ASSETS[state.frame];
+    if (assetMeta && assetMeta.nativeDim) {
+      return assetMeta.nativeDim;
+    }
+    return DIMENSIONS.strip2x6;
+  }
+
   function getActiveSlots() {
     if (state.customFrameCanvas && state.customFrameSlots) {
       return state.customFrameSlots;
@@ -1412,6 +1365,9 @@
       return state.poseCount === 3 ? KOREAN_SLOTS_2X6_3POSE : KOREAN_SLOTS_2X6_4POSE;
     }
     const assetMeta = FRAME_ASSETS[state.frame];
+    if (assetMeta && assetMeta.slots) {
+      return assetMeta.slots;
+    }
     if (assetMeta && assetMeta.slotType === 'svg') {
       return SVG_SLOTS_2X6;
     }
@@ -1419,27 +1375,44 @@
   }
 
   function renderCompositeCanvas(canvas, showSelectionRing) {
-    const dim = DIMENSIONS[state.layout];
+    if (!canvas) return;
+    const dim = getActiveDimensions();
     canvas.width = dim.w;
     canvas.height = dim.h;
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, dim.w, dim.h);
 
-    // Update wrapper aspect visual class
     [dom.frameCanvasWrapper, dom.editorCanvasWrapper].forEach((wrap) => {
       if (wrap) wrap.classList.toggle('is-4r', state.layout === 'grid4r');
     });
 
     const slots = getActiveSlots();
     const activePhotos = state.photos.slice(0, state.poseCount);
+    const assetMeta = FRAME_ASSETS[state.frame];
+    const hasDieCutOuter = Boolean(!state.customFrameCanvas && state.layout === 'strip2x6' && assetMeta && assetMeta.nativeDim);
 
-    // Layer 1: Background + Filtered Photos inside Slot Bounds
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, dim.w, dim.h);
+    if (!hasDieCutOuter) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, dim.w, dim.h);
+    }
 
     slots.forEach((slot, idx) => {
       ctx.save();
-      drawRoundedRect(ctx, slot.x, slot.y, slot.w, slot.h, 4);
+      if (slot.shape === 'ellipse') {
+        ctx.beginPath();
+        ctx.ellipse(
+          slot.x + slot.w / 2,
+          slot.y + slot.h / 2,
+          slot.w / 2,
+          slot.h / 2,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.closePath();
+      } else {
+        drawRoundedRect(ctx, slot.x, slot.y, slot.w, slot.h, 4);
+      }
       ctx.clip();
 
       const photo = activePhotos[idx];
@@ -1447,24 +1420,27 @@
         const filtered = renderFilteredPhotoBuffer(photo, state.filters);
         drawImageCover(ctx, filtered, slot.x, slot.y, slot.w, slot.h);
       } else if (state.poseCount === 3 && idx === 3) {
-        // Aesthetic 4th-slot card when user picks 3 poses on a 4-slot frame
-        ctx.fillStyle = state.frame === 'coquette' ? '#FFE1EC' : '#F4EFFA';
+        ctx.fillStyle = state.frame === 'coquette' ? '#FFE1EC' : '#FFF3EC';
         ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
-        ctx.fillStyle = '#523b69';
+        ctx.fillStyle = '#7A1624';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.font = 'bold 30px "Trebuchet MS", sans-serif';
-        ctx.fillText('3-POSE SPECIAL ♡', slot.x + slot.w / 2, slot.y + slot.h / 2 - 16);
-        ctx.font = '20px "Courier New", monospace';
-        ctx.fillText(getFormattedDate(), slot.x + slot.w / 2, slot.y + slot.h / 2 + 24);
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText('3-POSE SPECIAL ♡', slot.x + slot.w / 2, slot.y + slot.h / 2 - 14);
+        ctx.font = '18px "Courier New", monospace';
+        ctx.fillText(getFormattedDate(), slot.x + slot.w / 2, slot.y + slot.h / 2 + 22);
       } else {
-        ctx.fillStyle = '#F2ECFA';
+        ctx.fillStyle = '#FFF3EC';
         ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
+        ctx.fillStyle = '#8E515B';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `bold ${dim.w >= 1000 ? 36 : Math.round(dim.w * 0.044)}px sans-serif`;
+        ctx.fillText(`POSE ${idx + 1}`, slot.x + slot.w / 2, slot.y + slot.h / 2);
       }
       ctx.restore();
     });
 
-    // Layer 2: Frame Overlay (Custom PNG -> Built-in PNG/SVG -> Korean Minimalist / 4R Vector)
     if (state.customFrameCanvas) {
       ctx.drawImage(state.customFrameCanvas, 0, 0, dim.w, dim.h);
     } else if (state.layout === 'strip2x6' && FRAME_ASSETS[state.frame] && state.cleanedFrames[state.frame]) {
@@ -1475,9 +1451,8 @@
       drawThemed4RFrame(ctx, slots);
     }
 
-    // Layer 3: Timestamp & Custom Note
     const isDarkKorean = state.frame === 'korean' && isDarkHex(state.koreanColor) && !state.customFrameCanvas;
-    const textColor = isDarkKorean ? '#F7F5F0' : '#38254A';
+    const textColor = isDarkKorean ? '#F7F5F0' : '#7A1624';
 
     if (state.showDate || state.customNote.trim()) {
       ctx.save();
@@ -1502,7 +1477,6 @@
       ctx.restore();
     }
 
-    // Layer 4: Draggable Stickers
     state.stickers.forEach((st) => {
       ctx.save();
       ctx.font = `${st.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
@@ -1511,7 +1485,7 @@
       ctx.fillText(st.emoji, st.x, st.y);
 
       if (showSelectionRing && st.id === state.selectedStickerId) {
-        ctx.strokeStyle = '#ff6da8';
+        ctx.strokeStyle = '#d62828';
         ctx.lineWidth = 3;
         ctx.setLineDash([6, 4]);
         const r = st.size * 0.65;
@@ -1531,14 +1505,14 @@
   }
 
   function addSticker(emoji) {
-    const dim = DIMENSIONS[state.layout];
+    const dim = getActiveDimensions();
     const jitter = (Math.random() - 0.5) * 90;
     const sticker = {
       id: `st-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
       emoji,
       x: dim.w / 2 + jitter,
       y: dim.h * 0.48 + jitter,
-      size: dim.w === 1200 ? 110 : 68,
+      size: Math.round(dim.w * 0.11),
     };
     state.stickers.push(sticker);
     selectSticker(sticker.id);
@@ -1596,7 +1570,7 @@
     dom.editorCanvas.addEventListener('pointercancel', endDrag);
   }
 
-  // --- GIF / Video Stage ---
+  // --- GIF / Video Studio ---
   function getGifSequenceIndices() {
     const base = [];
     for (let i = 0; i < state.poseCount; i += 1) base.push(i);
@@ -1632,20 +1606,19 @@
 
     if (state.gifShowOverlay) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.strokeStyle = 'rgba(255, 249, 245, 0.88)';
       ctx.lineWidth = 8;
       ctx.strokeRect(10, 10, w - 20, h - 20);
 
-      // Cute corner badge & date
-      ctx.fillStyle = 'rgba(56, 37, 74, 0.72)';
-      ctx.fillRect(20, h - 46, 210, 28);
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = 'rgba(122, 22, 36, 0.8)';
+      ctx.fillRect(20, h - 46, 220, 28);
+      ctx.fillStyle = '#FFF9F5';
       ctx.font = 'bold 14px "Courier New", monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`DINIBOOTH • ${getFormattedDate()}`, 28, h - 32);
+      ctx.fillText(`CUTEBOOTH • ${getFormattedDate()}`, 28, h - 32);
 
-      ctx.fillStyle = 'rgba(255, 109, 168, 0.88)';
+      ctx.fillStyle = 'rgba(214, 40, 40, 0.9)';
       ctx.fillRect(w - 92, 20, 72, 26);
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
@@ -1721,7 +1694,6 @@
     });
 
     recorder.start();
-    // Play 2 full cycles for a nice shareable loop clip
     for (let cycle = 0; cycle < 2; cycle += 1) {
       for (let i = 0; i < seq.length; i += 1) {
         drawGifFrameOntoCanvas(dom.gifPreviewCanvas, seq[i]);
@@ -1732,7 +1704,7 @@
 
     const blob = await done;
     const url = URL.createObjectURL(blob);
-    triggerDownload(url, `dinibooth-loop-${state.sessionId}.webm`);
+    triggerDownload(url, `cutebooth-loop-${state.sessionId}.webm`);
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 
     dom.downloadWebmBtn.disabled = false;
@@ -1748,46 +1720,87 @@
     });
   }
 
-  function renderSessionQrCode() {
-    if (!state.sessionId) state.sessionId = makeSessionId();
-    const base = window.location.origin && window.location.origin !== 'null'
-      ? `${window.location.origin}${window.location.pathname}`
-      : 'https://dinibooth.local/';
-    const shareUrl = `${base}#session=${state.sessionId}&frame=${state.frame}&date=${getFormattedDate()}`;
+  let toastTimerId = null;
 
-    window.QrGenerator.renderToCanvas(dom.qrCanvas, shareUrl, {
-      pixelSize: 220,
-      darkColor: '#38254a',
-      lightColor: '#ffffff',
+  function showToast(message) {
+    if (!dom.toastBanner) return;
+    dom.toastBanner.textContent = message;
+    dom.toastBanner.classList.remove('hidden');
+    if (toastTimerId) clearTimeout(toastTimerId);
+    toastTimerId = setTimeout(() => {
+      dom.toastBanner.classList.add('hidden');
+    }, 2400);
+  }
+
+  function getOriginBase() {
+    if (window.location.origin && window.location.origin !== 'null') {
+      const dir = window.location.pathname.replace(/\/[^/]*$/, '');
+      return `${window.location.origin}${dir}`;
+    }
+    return 'https://cutebooth.local';
+  }
+
+  function buildDownloadPageUrl({ pngUrl, gifUrl, frameName }) {
+    const base = `${getOriginBase()}/download.html`;
+    const params = new URLSearchParams();
+    if (pngUrl) params.set('img', pngUrl);
+    if (gifUrl) params.set('gif', gifUrl);
+    params.set('name', frameName || 'CuteBooth Strip');
+    return `${base}?${params.toString()}`;
+  }
+
+  function renderQrFromUrl(url) {
+    state.shareDownloadUrl = url;
+    window.QrGenerator.renderToCanvas(dom.qrCanvas, url, {
+      pixelSize: 320,
+      darkColor: '#2E1117',
+      lightColor: '#FFFFFF',
+    });
+    dom.downloadQrBtn.disabled = false;
+    dom.copyShareLinkBtn.disabled = false;
+  }
+
+  async function prepareCloudQrCode() {
+    const frameName = getActiveFrameLabel();
+    dom.qrLoadingBox.classList.remove('hidden');
+    dom.qrCanvas.classList.add('hidden');
+    dom.downloadQrBtn.disabled = true;
+    dom.copyShareLinkBtn.disabled = true;
+    dom.qrInfoText.textContent = 'Menyiapkan QR Code...';
+
+    const result = await window.CloudUpload.uploadOutputs({
+      stripDataUrl: state.finalStripDataUrl,
+      gifBlob: state.gifBlob,
+      sessionId: state.sessionId,
     });
 
-    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    dom.qrInfoText.textContent = isLocal
-      ? `Mode Lokal Aktif (${shareUrl}). Di server cloud/publik, QR mengarah langsung ke halaman unduh sesi ini.`
-      : `Scan QR untuk membuka tautan sesi: ${shareUrl}`;
-    return shareUrl;
+    const targetUrl = buildDownloadPageUrl({
+      pngUrl: result.ok ? result.pngUrl : null,
+      gifUrl: result.ok ? result.gifUrl : null,
+      frameName,
+    });
+
+    renderQrFromUrl(targetUrl);
+    dom.qrLoadingBox.classList.add('hidden');
+    dom.qrCanvas.classList.remove('hidden');
+    dom.qrInfoText.textContent = result.message;
   }
 
   async function buildFinalOutputs() {
     state.sessionId = makeSessionId();
     state.savedSessionFlag = false;
 
-    // 1. Render Final High-Res PNG Strip (no sticker selection box)
     const exportCanvas = document.createElement('canvas');
     renderCompositeCanvas(exportCanvas, false);
     state.finalStripDataUrl = exportCanvas.toDataURL('image/png', 1.0);
     dom.finalStripImg.src = state.finalStripDataUrl;
     dom.printStripImg.src = state.finalStripDataUrl;
 
-    // 2. Render QR Code
-    renderSessionQrCode();
-
-    // 3. Encode GIF89a
     dom.downloadGifBtn.disabled = true;
     dom.gifBuildStatus.textContent = 'Mengompilasi GIF animasi...';
     dom.gifBuildStatus.classList.remove('hidden');
 
-    await sleep(30); // Yield frame so UI paints smoothly
+    await sleep(30);
     try {
       if (state.gifUrl) URL.revokeObjectURL(state.gifUrl);
       state.gifBlob = generateAnimatedGifBlob();
@@ -1800,28 +1813,22 @@
       dom.gifBuildStatus.textContent = 'Gagal memproses GIF.';
     }
 
-    // 4. Auto-save to IndexedDB if user is logged in
+    await prepareCloudQrCode();
+
     if (state.user) {
       await saveCurrentSessionToHistory();
-    } else {
-      dom.saveToHistoryManualBtn.classList.remove('hidden');
     }
   }
 
   async function saveCurrentSessionToHistory() {
     if (!state.user || state.savedSessionFlag || !state.finalStripDataUrl) return;
     const gifDataUrl = state.gifBlob ? await blobToDataUrl(state.gifBlob) : '';
-    const frameLabel = state.customFrameCanvas
-      ? 'Custom PNG'
-      : state.frame === 'korean'
-        ? 'Korean Minimalist'
-        : (FRAME_ASSETS[state.frame] ? FRAME_ASSETS[state.frame].label : 'Photo Strip');
 
     await window.BoothStorage.saveSession({
       id: state.sessionId || makeSessionId(),
       userEmail: state.user.email,
       createdAt: new Date().toISOString(),
-      frameName: frameLabel,
+      frameName: getActiveFrameLabel(),
       layoutType: state.layout,
       stripDataUrl: state.finalStripDataUrl,
       gifDataUrl,
@@ -1846,7 +1853,8 @@
     state.customNote = '';
     dom.customNoteInput.value = '';
     state.savedSessionFlag = false;
-    goToStep('camera');
+    applyEditorPreset('original');
+    goToStep('frame');
   }
 
   // --- Slider Synchronization ---
@@ -1882,19 +1890,150 @@
     renderCompositeCanvas(dom.editorCanvas, true);
   }
 
+  // --- Bidirectional Scroll Animations (Up & Down) ---
+  function initScrollAnimations() {
+    const reduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = Array.from(document.querySelectorAll('[data-scroll-reveal]'));
+
+    if (reduced) {
+      revealEls.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    // IntersectionObserver WITHOUT `once` so elements animate cleanly scrolling down AND back up
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+            } else {
+              entry.target.classList.remove('is-revealed');
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-revealed'));
+    }
+
+    // Smooth rAF-throttled scroll parallax reacting to both downward & upward scroll
+    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax-speed]'));
+    let ticking = false;
+
+    function updateParallax() {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.dataset.parallaxSpeed) || 0;
+        const rect = el.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+        const shiftY = Math.max(-42, Math.min(42, centerOffset * speed));
+        const rot = Math.max(-4, Math.min(4, centerOffset * speed * 0.06));
+        el.style.setProperty('--px-y', `${shiftY.toFixed(1)}px`);
+        el.style.setProperty('--px-r', `${rot.toFixed(2)}deg`);
+      });
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      },
+      { passive: true }
+    );
+
+    updateParallax();
+  }
+
+  // --- Modal Helpers ---
+  function openLoginModal(customSubtitle) {
+    state.avatarColorPicked = false;
+    dom.loginErrorMsg.classList.add('hidden');
+    dom.loginErrorMsg.textContent = '';
+    if (dom.loginSubtitleText) {
+      dom.loginSubtitleText.textContent =
+        customSubtitle ||
+        'Masuk dengan email untuk mulai memotret serta menyimpan profil & riwayat fotomu.';
+    }
+    dom.loginModal.classList.remove('hidden');
+    requestAnimationFrame(() => dom.loginEmailInput.focus());
+  }
+
+  function closeLoginModal() {
+    dom.loginModal.classList.add('hidden');
+    dom.loginErrorMsg.classList.add('hidden');
+  }
+
+  function showLoginError(msg) {
+    dom.loginErrorMsg.textContent = msg;
+    dom.loginErrorMsg.classList.remove('hidden');
+  }
+
   // --- Event Bindings ---
   function bindEvents() {
     dom.brandHomeBtn.addEventListener('click', () => goToStep('home'));
-    dom.goToFlowBtn.addEventListener('click', () => goToStep('flow'));
+    dom.navFlowLink.addEventListener('click', () => goToStep('flow'));
+    dom.navFrameLink.addEventListener('click', () => goToStep('frame'));
+    dom.navHistoryLink.addEventListener('click', () => goToStep('profile'));
+
+    // Start Photo button lives in Alur Penggunaan (both Home red block and dedicated Alur page)
+    function handleStartPhotoAction() {
+      if (!state.user) {
+        state.pendingStepAfterLogin = 'frame';
+        openLoginModal('Masuk dengan email terlebih dahulu sebelum memilih ukuran & frame.');
+      } else {
+        goToStep('frame');
+      }
+    }
+
+    dom.homeStartPhotoBtn.addEventListener('click', handleStartPhotoAction);
+    dom.flowStartPhotoBtn.addEventListener('click', handleStartPhotoAction);
+    dom.flowLoginBtn.addEventListener('click', () => {
+      state.pendingStepAfterLogin = 'frame';
+      openLoginModal();
+    });
     dom.backToHomeFromFlowBtn.addEventListener('click', () => goToStep('home'));
-    dom.resetHomeStripsBtn.addEventListener('click', layoutHomeStripsNeatly);
-    window.addEventListener('resize', () => {
-      if (state.step === 'home') layoutHomeStripsNeatly();
+
+    // Ticket step hover/click highlight
+    document.querySelectorAll('.ticket-step-item').forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        document.querySelectorAll('.ticket-step-item').forEach((el) => el.classList.toggle('is-active', el === item));
+      });
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.ticket-step-item').forEach((el) => el.classList.toggle('is-active', el === item));
+      });
     });
 
-    dom.startNowGuestBtn.addEventListener('click', () => goToStep('camera'));
-    dom.homeLoginBtn.addEventListener('click', () => dom.loginModal.classList.remove('hidden'));
+    // Quick Email Login Bar inside Red Alur Section
+    dom.quickEmailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawEmail = dom.quickEmailInput.value.trim();
+      if (!rawEmail || !window.BoothStorage.isValidEmail(rawEmail)) {
+        dom.quickEmailFeedback.textContent = 'Masukkan email yang valid (contoh: kamu@example.com).';
+        dom.quickEmailFeedback.classList.remove('hidden');
+        dom.quickEmailInput.focus();
+        return;
+      }
+      const user = window.BoothStorage.loginUser({ name: '', email: rawEmail });
+      dom.quickEmailInput.value = '';
+      dom.quickEmailFeedback.textContent = `✓ Masuk sebagai ${user.name} (${user.email})`;
+      dom.quickEmailFeedback.classList.remove('hidden');
+      await refreshAuthUI();
+      if (state.pendingStepAfterLogin) {
+        const next = state.pendingStepAfterLogin;
+        state.pendingStepAfterLogin = null;
+        goToStep(next);
+      }
+    });
 
+    // Step Nav
     dom.stepNav.querySelectorAll('.step-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         if (!pill.disabled) goToStep(pill.dataset.step);
@@ -1906,101 +2045,141 @@
       dom.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
     });
 
-    // Auth & History Modals
-    dom.openLoginBtn.addEventListener('click', () => dom.loginModal.classList.remove('hidden'));
-    dom.closeLoginModalBtn.addEventListener('click', () => dom.loginModal.classList.add('hidden'));
+    // Auth & Login Modal
+    dom.openLoginBtn.addEventListener('click', () => openLoginModal());
+    dom.closeLoginModalBtn.addEventListener('click', () => {
+      state.pendingStepAfterLogin = null;
+      closeLoginModal();
+    });
+    dom.loginModal.addEventListener('click', (e) => {
+      if (e.target === dom.loginModal) {
+        state.pendingStepAfterLogin = null;
+        closeLoginModal();
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!dom.loginModal.classList.contains('hidden')) {
+          state.pendingStepAfterLogin = null;
+          closeLoginModal();
+        }
+        if (!dom.lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      }
+    });
+
+    dom.loginEmailInput.addEventListener('input', () => {
+      dom.loginErrorMsg.classList.add('hidden');
+    });
+
     dom.avatarColorPicker.querySelectorAll('.color-swatch-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.avatarColorChoice = btn.dataset.avatar;
+        state.avatarColorPicked = true;
         dom.avatarColorPicker.querySelectorAll('.color-swatch-btn').forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
 
     dom.loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      window.BoothStorage.loginUser({
-        name: dom.loginNameInput.value,
-        email: dom.loginEmailInput.value,
-        avatarColor: state.avatarColorChoice,
-      });
-      dom.loginModal.classList.add('hidden');
-      await refreshAuthUI();
-      if (state.step === 'result' && !state.savedSessionFlag) {
-        await saveCurrentSessionToHistory();
+      const rawEmail = dom.loginEmailInput.value.trim();
+      if (!rawEmail) {
+        showLoginError('Email wajib diisi.');
+        dom.loginEmailInput.focus();
+        return;
+      }
+      if (!window.BoothStorage.isValidEmail(rawEmail)) {
+        showLoginError('Format email tidak valid (contoh: kamu@example.com).');
+        dom.loginEmailInput.focus();
+        return;
+      }
+
+      try {
+        window.BoothStorage.loginUser({
+          name: dom.loginNameInput.value,
+          email: rawEmail,
+          avatarColor: state.avatarColorPicked ? state.avatarColorChoice : undefined,
+        });
+        dom.loginForm.reset();
+        closeLoginModal();
+        await refreshAuthUI();
+
+        if (state.pendingStepAfterLogin) {
+          const target = state.pendingStepAfterLogin;
+          state.pendingStepAfterLogin = null;
+          goToStep(target);
+        }
+      } catch (err) {
+        showLoginError(err.message || 'Gagal masuk dengan email tersebut.');
       }
     });
 
-    dom.logoutBtn.addEventListener('click', async () => {
+    async function handleLogout() {
       window.BoothStorage.logoutUser();
+      state.pendingStepAfterLogin = null;
       await refreshAuthUI();
+      if (!['home', 'flow'].includes(state.step)) {
+        goToStep('home');
+      }
+    }
+
+    dom.logoutBtn.addEventListener('click', handleLogout);
+    dom.profileLogoutBtn.addEventListener('click', handleLogout);
+
+    // Profile & Gallery Page Navigation
+    dom.openProfilePageBtn.addEventListener('click', () => goToStep('profile'));
+    dom.profileBackHomeBtn.addEventListener('click', () => goToStep('home'));
+    dom.profileStartNewBtn.addEventListener('click', startNewPhotoSession);
+    dom.viewProfileHistoryBtn.addEventListener('click', () => goToStep('profile'));
+
+    // Lightbox Events
+    dom.closeLightboxBtn.addEventListener('click', closeLightbox);
+    dom.lightboxModal.addEventListener('click', (e) => {
+      if (e.target === dom.lightboxModal) closeLightbox();
+    });
+    dom.lightboxDownloadPngBtn.addEventListener('click', () => {
+      if (state.lightboxItem) {
+        triggerDownload(state.lightboxItem.stripDataUrl, `cutebooth-${state.lightboxItem.id}.png`);
+      }
+    });
+    dom.lightboxDownloadGifBtn.addEventListener('click', () => {
+      if (state.lightboxItem && state.lightboxItem.gifDataUrl) {
+        triggerDownload(state.lightboxItem.gifDataUrl, `cutebooth-${state.lightboxItem.id}.gif`);
+      }
+    });
+    dom.lightboxPrintBtn.addEventListener('click', () => {
+      if (state.lightboxItem) {
+        printStripDataUrl(state.lightboxItem.stripDataUrl, state.lightboxItem.layoutType);
+      }
     });
 
-    dom.openHistoryBtn.addEventListener('click', async () => {
-      await renderHistoryModal();
-      dom.historyModal.classList.remove('hidden');
-    });
-    dom.closeHistoryModalBtn.addEventListener('click', () => dom.historyModal.classList.add('hidden'));
-
-    // Camera Controls
-    dom.enableCameraBtn.addEventListener('click', startCamera);
-    dom.demoModeBtn.addEventListener('click', startDemoCamera);
-
-    document.querySelectorAll('[data-pose-count]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (state.isCapturing) return;
-        state.poseCount = Number(btn.dataset.poseCount);
-        state.photos = state.photos.slice(0, state.poseCount);
-        document.querySelectorAll('[data-pose-count]').forEach((b) => b.classList.toggle('active', b === btn));
-        renderPoseSlotsUI(-1);
-      });
-    });
-
-    document.querySelectorAll('[data-timer]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (state.isCapturing) return;
-        state.timerSeconds = Number(btn.dataset.timer);
-        document.querySelectorAll('[data-timer]').forEach((b) => b.classList.toggle('active', b === btn));
-      });
-    });
-
-    dom.mirrorToggleBtn.addEventListener('click', () => {
-      if (state.isCapturing) return;
-      state.mirrored = !state.mirrored;
-      applyCameraPreviewStyles();
-    });
-
-    dom.switchCameraBtn.addEventListener('click', () => {
-      if (state.isCapturing) return;
-      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
-      state.mirrored = state.facingMode === 'user';
-      applyCameraPreviewStyles();
-      if (!state.demoMode) startCamera();
-    });
-
-    document.querySelectorAll('[data-cam-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.camFilter = btn.dataset.camFilter;
-        document.querySelectorAll('[data-cam-filter]').forEach((b) => b.classList.toggle('active', b === btn));
-        applyCameraPreviewStyles();
-        // Sync initial editor preset to match chosen camera vibe
-        applyEditorPreset(state.camFilter);
-      });
-    });
-
-    dom.startBoothBtn.addEventListener('click', startCaptureSequence);
-    dom.retakeAllBtn.addEventListener('click', resetAllPhotos);
-    dom.thumbsGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.thumb-retake-btn');
-      if (!btn || btn.disabled) return;
-      retakeOneSlot(Number(btn.dataset.retakeSlot));
-    });
-    dom.toFrameStepBtn.addEventListener('click', () => goToStep('frame'));
-
-    // Frame Step Controls
+    // Step 3: Frame Controls (Before Camera)
     document.querySelectorAll('[data-layout]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.layout = btn.dataset.layout;
         document.querySelectorAll('[data-layout]').forEach((b) => b.classList.toggle('active', b === btn));
+        const assetMeta = FRAME_ASSETS[state.frame];
+        if (!state.customFrameCanvas && state.layout === 'strip2x6' && assetMeta && assetMeta.poseCount) {
+          syncPoseCountButtons(assetMeta.poseCount);
+        }
+        updateActiveFrameBadge();
+        renderCompositeCanvas(dom.framePreviewCanvas, false);
+      });
+    });
+
+    document.querySelectorAll('[data-pose-count]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.isCapturing) return;
+        const requested = Number(btn.dataset.poseCount);
+        const assetMeta = FRAME_ASSETS[state.frame];
+        // Enforce frame slot count on native fixed-slot PNG frames in Strip mode
+        if (!state.customFrameCanvas && state.layout === 'strip2x6' && assetMeta && assetMeta.fixedPoseCount) {
+          syncPoseCountButtons(assetMeta.poseCount);
+          return;
+        }
+        syncPoseCountButtons(requested);
+        updateActiveFrameBadge();
         renderCompositeCanvas(dom.framePreviewCanvas, false);
       });
     });
@@ -2043,6 +2222,7 @@
           document.querySelectorAll('[data-layout]').forEach((b) => b.classList.toggle('active', b.dataset.layout === state.layout));
           dom.customFrameName.textContent = file.name;
           dom.clearCustomFrameBtn.classList.remove('hidden');
+          updateActiveFrameBadge();
           renderCompositeCanvas(dom.framePreviewCanvas, false);
         } catch (err) {
           console.warn('Gagal memuat PNG custom:', err);
@@ -2057,13 +2237,58 @@
       dom.customFrameUpload.value = '';
       dom.customFrameName.textContent = 'Belum ada frame custom';
       dom.clearCustomFrameBtn.classList.add('hidden');
+      updateActiveFrameBadge();
       renderCompositeCanvas(dom.framePreviewCanvas, false);
     });
 
-    dom.backToCameraBtn.addEventListener('click', () => goToStep('camera'));
+    dom.backToFlowBtn.addEventListener('click', () => goToStep('flow'));
+    dom.toCameraStepBtn.addEventListener('click', () => goToStep('camera'));
+
+    // Step 4: Camera Controls (Opened AFTER Frame Selection)
+    dom.enableCameraBtn.addEventListener('click', startCamera);
+    dom.demoModeBtn.addEventListener('click', startDemoCamera);
+
+    document.querySelectorAll('[data-timer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.isCapturing) return;
+        state.timerSeconds = Number(btn.dataset.timer);
+        document.querySelectorAll('[data-timer]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    dom.mirrorToggleBtn.addEventListener('click', () => {
+      if (state.isCapturing) return;
+      state.mirrored = !state.mirrored;
+      applyCameraPreviewStyles();
+    });
+
+    dom.switchCameraBtn.addEventListener('click', () => {
+      if (state.isCapturing) return;
+      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+      state.mirrored = state.facingMode === 'user';
+      applyCameraPreviewStyles();
+      if (!state.demoMode) startCamera();
+    });
+
+    document.querySelectorAll('[data-cam-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.camFilter = btn.dataset.camFilter;
+        document.querySelectorAll('[data-cam-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        applyCameraPreviewStyles();
+      });
+    });
+
+    dom.startBoothBtn.addEventListener('click', startCaptureSequence);
+    dom.retakeAllBtn.addEventListener('click', resetAllPhotos);
+    dom.thumbsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.thumb-retake-btn');
+      if (!btn || btn.disabled) return;
+      retakeOneSlot(Number(btn.dataset.retakeSlot));
+    });
+    dom.backToFrameFromCamBtn.addEventListener('click', () => goToStep('frame'));
     dom.toEditorStepBtn.addEventListener('click', () => goToStep('editor'));
 
-    // Editor Step Controls
+    // Step 5: Editor Controls
     dom.editorFilterPills.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyEditorPreset(btn.dataset.editorPreset));
     });
@@ -2122,10 +2347,10 @@
     });
 
     bindStickerPointerEvents();
-    dom.backToFrameBtn.addEventListener('click', () => goToStep('frame'));
+    dom.backToCameraBtn.addEventListener('click', () => goToStep('camera'));
     dom.toGifStepBtn.addEventListener('click', () => goToStep('gif'));
 
-    // GIF Step Controls
+    // Step 6: GIF Studio Controls
     document.querySelectorAll('[data-gif-speed]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.gifSpeedMs = Number(btn.dataset.gifSpeed);
@@ -2166,43 +2391,38 @@
     dom.backToEditorBtn.addEventListener('click', () => goToStep('editor'));
     dom.toResultStepBtn.addEventListener('click', () => goToStep('result'));
 
-    // Result Step Controls
+    // Step 7: Result Controls
     dom.downloadPngBtn.addEventListener('click', () => {
       if (!state.finalStripDataUrl) return;
-      triggerDownload(state.finalStripDataUrl, `dinibooth-${state.layout}-${state.frame}-${getFormattedDate().replace(/\./g, '-')}.png`);
+      triggerDownload(state.finalStripDataUrl, `cutebooth-${state.layout}-${state.frame}-${getFormattedDate().replace(/\./g, '-')}.png`);
     });
 
     dom.downloadGifBtn.addEventListener('click', () => {
       if (!state.gifUrl) return;
-      triggerDownload(state.gifUrl, `dinibooth-anim-${getFormattedDate().replace(/\./g, '-')}.gif`);
+      triggerDownload(state.gifUrl, `cutebooth-anim-${getFormattedDate().replace(/\./g, '-')}.gif`);
     });
 
     dom.downloadWebmBtn.addEventListener('click', recordWebmVideo);
 
-    dom.regenQrBtn.addEventListener('click', () => {
-      state.sessionId = makeSessionId();
-      renderSessionQrCode();
+    dom.downloadQrBtn.addEventListener('click', () => {
+      if (!state.shareDownloadUrl) return;
+      const qrDataUrl = dom.qrCanvas.toDataURL('image/png', 1.0);
+      triggerDownload(qrDataUrl, `cutebooth-qr-${getFormattedDate().replace(/\./g, '-')}.png`);
+      showToast('QR Code (PNG) berhasil diunduh!');
     });
 
     dom.copyShareLinkBtn.addEventListener('click', async () => {
-      const link = renderSessionQrCode();
+      const link = state.shareDownloadUrl || buildDownloadPageUrl({ frameName: getActiveFrameLabel() });
       try {
         await navigator.clipboard.writeText(link);
-        dom.copyShareLinkBtn.textContent = '✓ Tersalin!';
-        setTimeout(() => { dom.copyShareLinkBtn.textContent = '📋 Salin Link'; }, 1800);
+        showToast('Link download berhasil disalin ke clipboard!');
       } catch (_) {
-        dom.qrInfoText.textContent = `Salin manual link: ${link}`;
+        showToast(`Salin link: ${link}`);
       }
     });
 
     dom.printPhotoBtn.addEventListener('click', () => {
-      document.body.classList.toggle('print-layout-4r', state.layout === 'grid4r');
-      dom.printStripImg.src = state.finalStripDataUrl;
-      window.print();
-    });
-
-    dom.saveToHistoryManualBtn.addEventListener('click', () => {
-      dom.loginModal.classList.remove('hidden');
+      printStripDataUrl(state.finalStripDataUrl, state.layout);
     });
 
     dom.retakeSessionBtn.addEventListener('click', startNewPhotoSession);
@@ -2214,11 +2434,12 @@
     bindEvents();
     applyCameraPreviewStyles();
     syncFilterSlidersUI();
+    updateActiveFrameBadge();
     renderPoseSlotsUI(-1);
+    initScrollAnimations();
     await refreshAuthUI();
-    await preloadPngFrames();
+    await preloadFrameAssets();
   }
 
   init();
 })();
-

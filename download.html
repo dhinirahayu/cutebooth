@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unduh Hasil Foto — CuteBooth Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .download-page-main {
+      width: min(880px, 100% - 28px);
+      margin: 28px auto 40px;
+    }
+
+    .download-hero-card {
+      background: #ffffff;
+      border: 1.5px solid var(--burgundy);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(122, 22, 36, 0.09);
+      overflow: hidden;
+    }
+
+    .download-hero-header {
+      padding: 20px 24px;
+      background: var(--blush-soft);
+      border-bottom: 1.5px solid var(--burgundy);
+      text-align: center;
+    }
+
+    .download-hero-header h1 {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3.5vw, 2.2rem);
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+
+    .download-frame-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--periwinkle);
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+      border-radius: 999px;
+    }
+
+    .download-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .download-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .download-media-card {
+      padding: 14px;
+      background: var(--cream);
+      border: 1.5px solid var(--burgundy);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .download-media-card img {
+      max-width: 100%;
+      max-height: 460px;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(122, 22, 36, 0.14);
+      background: #ffffff;
+    }
+
+    .download-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .download-btn-lg {
+      width: 100%;
+      min-height: 48px;
+      font-size: 0.86rem;
+      border-radius: 12px;
+    }
+
+    .download-empty-box {
+      padding: 28px 18px;
+      text-align: center;
+      background: var(--cream);
+      border: 1.5px dashed rgba(122, 22, 36, 0.4);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .download-empty-box h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      color: var(--burgundy);
+    }
+
+    .download-status-note {
+      margin: 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Editorial Scalloped Header -->
+  <header class="app-navbar">
+    <div class="nav-inner" style="grid-template-columns: 1fr auto 1fr;">
+      <div></div>
+      <a href="index.html" class="brand-logo" style="text-decoration:none;">
+        <span class="brand-text">CuteBooth</span>
+      </a>
+      <div class="nav-right">
+        <a href="index.html" class="btn-editorial btn-outline btn-sm" style="text-decoration:none;">Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="download-page-main">
+    <section class="download-hero-card">
+      <div class="download-hero-header">
+        <span class="editorial-eyebrow">(UNDUH HASIL PHOTOBOOTH)</span>
+        <h1>Hasil Fotomu Sudah Siap!</h1>
+        <span id="frameBadge" class="download-frame-tag">CuteBooth Strip</span>
+      </div>
+
+      <div class="download-body">
+        <!-- Empty / Missing Parameter Fallback -->
+        <div id="missingMediaBox" class="download-empty-box hidden">
+          <h2>Belum Ada Foto di Tautan Ini</h2>
+          <p class="helper-text">
+            Tautan QR ini tidak membawa URL gambar cloud yang valid, atau fitur upload cloud belum diatur pada perangkat pengirim.
+          </p>
+          <a href="index.html" class="btn-editorial btn-burgundy btn-pill-lg" style="text-decoration:none;">
+            ← Kembali ke CuteBooth
+          </a>
+        </div>
+
+        <!-- Media Preview Grid -->
+        <div id="mediaContentBox" class="hidden">
+          <div class="download-media-grid">
+            <div class="download-media-card">
+              <span class="control-label">PHOTO STRIP HD (PNG)</span>
+              <img id="previewPngImg" alt="Photo Strip CuteBooth" />
+            </div>
+
+            <div id="gifCard" class="download-media-card hidden">
+              <span class="control-label">ANIMASI GIF</span>
+              <img id="previewGifImg" alt="Animasi GIF CuteBooth" />
+            </div>
+          </div>
+
+          <div class="download-actions-col" style="margin-top:18px;">
+            <button id="dlPngBtn" type="button" class="btn-editorial btn-burgundy download-btn-lg">
+              ⬇ Download Photo Strip (PNG)
+            </button>
+            <button id="dlGifBtn" type="button" class="btn-editorial btn-periwinkle download-btn-lg hidden">
+              ⬇ Download GIF / Video
+            </button>
+            <a href="index.html" class="btn-editorial btn-outline download-btn-lg" style="text-decoration:none;">
+              ← Kembali ke CuteBooth
+            </a>
+          </div>
+
+          <p id="dlStatusMsg" class="download-status-note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="editorial-footer">
+    <span>CuteBooth Editorial Studio • Simpan &amp; Bagikan Momen Manismu ♡</span>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      const rawImg = params.get('img') || '';
+      const rawGif = params.get('gif') || '';
+      const frameName = params.get('name') || 'CuteBooth Strip';
+
+      const frameBadge = document.getElementById('frameBadge');
+      const missingMediaBox = document.getElementById('missingMediaBox');
+      const mediaContentBox = document.getElementById('mediaContentBox');
+      const previewPngImg = document.getElementById('previewPngImg');
+      const previewGifImg = document.getElementById('previewGifImg');
+      const gifCard = document.getElementById('gifCard');
+      const dlPngBtn = document.getElementById('dlPngBtn');
+      const dlGifBtn = document.getElementById('dlGifBtn');
+      const dlStatusMsg = document.getElementById('dlStatusMsg');
+
+      function isSafeMediaUrl(url) {
+        if (!url) return false;
+        try {
+          if (url.startsWith('data:image/') || url.startsWith('blob:')) return true;
+          const parsed = new URL(url, window.location.origin);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function forceFileDownload(url, filename, btn, originalLabel) {
+        try {
+          btn.disabled = true;
+          btn.textContent = 'Mengunduh file...';
+          dlStatusMsg.textContent = 'Menyiapkan unduhan langsung ke perangkatmu...';
+
+          const response = await fetch(url, { mode: 'cors' });
+          if (!response.ok) throw new Error('Fetch failed');
+          const blob = await response.blob();
+          const blobUrl = URL.createObjectURL(blob);
+
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          dlStatusMsg.textContent = '✓ File berhasil diunduh!';
+        } catch (_) {
+          // Fallback if external server blocks CORS fetch
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          dlStatusMsg.textContent = 'Unduhan dimulai. Jika gambar terbuka di preview HP, tekan tahan gambar lalu pilih Simpan.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        }
+      }
+
+      frameBadge.textContent = frameName;
+
+      if (!isSafeMediaUrl(rawImg)) {
+        missingMediaBox.classList.remove('hidden');
+        return;
+      }
+
+      mediaContentBox.classList.remove('hidden');
+      previewPngImg.src = rawImg;
+
+      const safeSlug = frameName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'strip';
+
+      dlPngBtn.addEventListener('click', () => {
+        forceFileDownload(rawImg, `cutebooth-${safeSlug}.png`, dlPngBtn, '⬇ Download Photo Strip (PNG)');
+      });
+
+      if (isSafeMediaUrl(rawGif)) {
+        previewGifImg.src = rawGif;
+        gifCard.classList.remove('hidden');
+        dlGifBtn.classList.remove('hidden');
+        dlGifBtn.addEventListener('click', () => {
+          forceFileDownload(rawGif, `cutebooth-${safeSlug}.gif`, dlGifBtn, '⬇ Download GIF / Video');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+

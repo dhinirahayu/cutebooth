@@ -3,331 +3,371 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DiniBooth ✿ Interactive Web Photobooth Studio</title>
+  <title>CuteBooth — Editorial DIY Web Photobooth Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Screen Flash Overlay -->
   <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
 
-  <!-- Top Navbar -->
+  <!-- Top Editorial Blush Navbar with Scalloped Bottom Edge -->
   <header class="app-navbar no-print">
     <div class="nav-inner">
-      <button type="button" id="brandHomeBtn" class="brand-logo" title="Kembali ke Beranda">
-        <span class="brand-badge">✿</span>
-        <span class="brand-text">DiniBooth</span>
-      </button>
-
-      <!-- Step Indicator -->
-      <nav class="step-nav" id="stepNav" aria-label="Tahapan Photobooth">
-        <button type="button" class="step-pill active" data-step="home">
-          <span class="step-num">1</span><span class="step-label">Beranda</span>
-        </button>
-        <button type="button" class="step-pill" data-step="flow">
-          <span class="step-num">2</span><span class="step-label">Alur</span>
-        </button>
-        <button type="button" class="step-pill" data-step="camera">
-          <span class="step-num">3</span><span class="step-label">Kamera</span>
-        </button>
-        <button type="button" class="step-pill" data-step="frame">
-          <span class="step-num">4</span><span class="step-label">Frame</span>
-        </button>
-        <button type="button" class="step-pill" data-step="editor">
-          <span class="step-num">5</span><span class="step-label">Edit Foto</span>
-        </button>
-        <button type="button" class="step-pill" data-step="gif">
-          <span class="step-num">6</span><span class="step-label">Video / GIF</span>
-        </button>
-        <button type="button" class="step-pill" data-step="result">
-          <span class="step-num">7</span><span class="step-label">Hasil</span>
-        </button>
+      <nav class="nav-left" aria-label="Menu Utama">
+        <button id="navFlowLink" type="button" class="nav-text-link">ALUR</button>
+        <button id="navFrameLink" type="button" class="nav-text-link">FRAME</button>
+        <button id="navHistoryLink" type="button" class="nav-text-link">RIWAYAT</button>
       </nav>
 
-      <!-- User & Sound Controls -->
-      <div class="nav-actions">
-        <button id="soundToggleBtn" type="button" class="icon-chip" title="Efek Suara">
-          <span id="soundIcon">🔊</span>
-        </button>
+      <button type="button" id="brandHomeBtn" class="brand-logo" title="Kembali ke Beranda">
+        <span class="brand-text">CuteBooth</span>
+      </button>
 
+      <div class="nav-right">
         <div id="authLoggedOut" class="auth-group">
-          <button id="openLoginBtn" type="button" class="y2k-btn btn-small btn-lilac">
-            Masuk / Login
+          <button id="openLoginBtn" type="button" class="btn-editorial btn-burgundy btn-sm">
+            MASUK
           </button>
         </div>
 
         <div id="authLoggedIn" class="auth-group hidden">
-          <button id="openHistoryBtn" type="button" class="user-profile-chip" title="Lihat Riwayat Foto">
-            <span id="userAvatar" class="user-avatar">D</span>
-            <span id="userNameLabel" class="user-name">Bestie</span>
+          <button id="openProfilePageBtn" type="button" class="user-profile-chip" title="Buka Profil &amp; Riwayat Foto">
+            <span id="userAvatar" class="user-avatar">C</span>
+            <span id="userNameLabel" class="user-name">User</span>
             <span id="historyCountBadge" class="count-badge">0</span>
           </button>
-          <button id="logoutBtn" type="button" class="icon-chip" title="Keluar">Keluar</button>
+          <button id="logoutBtn" type="button" class="icon-chip" title="Keluar">KELUAR</button>
         </div>
+
+        <button id="soundToggleBtn" type="button" class="icon-chip sound-chip" title="Aktifkan/Matikan Efek Suara">
+          <span id="soundIcon">🔊</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="app-main no-print">
-    <!-- ==================== STEP 1: BERANDA ==================== -->
-    <section id="stage-home" class="stage-view active" aria-label="Beranda & Galeri Contoh Interaktif">
-      <div class="hero-window y2k-window">
-        <div class="window-titlebar titlebar-pink">
-          <div class="window-title-group">
-            <span>✨</span>
-            <h1 class="window-title">DINI_PHOTOBOOTH.EXE — DIY Web Studio</h1>
-          </div>
-          <div class="window-controls" aria-hidden="true">
-            <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn win-close">×</span>
-          </div>
-        </div>
+  <!-- Step Progress Sub-Bar (Updated order: Pilih Ukuran & Frame BEFORE Kamera) -->
+  <div id="stepBarWrap" class="step-subbar no-print">
+    <nav class="step-nav" id="stepNav" aria-label="Tahapan Photobooth">
+      <button type="button" class="step-pill active" data-step="home">
+        <span class="step-num">1</span><span class="step-label">Beranda</span>
+      </button>
+      <button type="button" class="step-pill" data-step="flow">
+        <span class="step-num">2</span><span class="step-label">Alur</span>
+      </button>
+      <button type="button" class="step-pill" data-step="frame">
+        <span class="step-num">3</span><span class="step-label">Ukuran &amp; Frame</span>
+      </button>
+      <button type="button" class="step-pill" data-step="camera">
+        <span class="step-num">4</span><span class="step-label">Kamera</span>
+      </button>
+      <button type="button" class="step-pill" data-step="editor">
+        <span class="step-num">5</span><span class="step-label">Edit Foto</span>
+      </button>
+      <button type="button" class="step-pill" data-step="gif">
+        <span class="step-num">6</span><span class="step-label">Video / GIF</span>
+      </button>
+      <button type="button" class="step-pill" data-step="result">
+        <span class="step-num">7</span><span class="step-label">Hasil</span>
+      </button>
+    </nav>
+  </div>
 
-        <div class="hero-body home-intro-body">
-          <div class="hero-copy">
-            <span class="hero-tag">🎀 Client-Side • Privasi Aman • Gratis</span>
-            <h2>Abadikan Momen Lucu ala Studio Photobooth Langsung di Browser!</h2>
-            <p>
-              Lihat contoh hasil foto strip dengan pose model di papan interaktif di bawah ini — sentuh, arahkan kursor, atau geser strip foto sesukamu! Klik tombol di bawah untuk melihat panduan alur lengkap dan mulai sesi foto.
+  <main class="app-main no-print">
+    <!-- ==================== STEP 1: BERANDA (CENTERED COPY + LEFT/RIGHT EMPTY DECO FRAMES) ==================== -->
+    <section id="stage-home" class="stage-view active" aria-label="Beranda CuteBooth">
+      <!-- Hero Section (Warm Cream Graph Grid #FFF9F5) -->
+      <div class="editorial-hero">
+        <div class="hero-stage-3col">
+          <!-- Left Decorative Empty Photobooth Frames (Coquette Ribbon & Snap Receipt) -->
+          <div class="hero-deco-col deco-left" data-parallax-speed="-0.12" data-scroll-reveal="left" aria-hidden="true">
+            <span class="sparkle-float sp-1">✦</span>
+            <span class="sparkle-float sp-2">♡</span>
+
+            <!-- Empty Coquette Ribbon Illustration -->
+            <div class="deco-frame-card deco-coquette">
+              <div class="deco-ribbon-bow">🎀</div>
+              <div class="deco-slot"></div>
+              <div class="deco-slot"></div>
+              <div class="deco-slot"></div>
+              <span class="deco-caption">coquette</span>
+            </div>
+
+            <!-- Empty Snap Receipt Illustration -->
+            <div class="deco-frame-card deco-receipt">
+              <span class="deco-receipt-head">★ RECEIPT ★</span>
+              <div class="deco-slot"></div>
+              <div class="deco-slot"></div>
+              <div class="deco-barcode"></div>
+            </div>
+          </div>
+
+          <!-- Center Main Hero Copy -->
+          <div class="hero-center-copy" data-scroll-reveal="up">
+            <span class="editorial-eyebrow">(DIY WEB PHOTOBOOTH STUDIO)</span>
+            <h1 class="hero-headline">Abadikan Momen Lucu di Browser</h1>
+            <p class="hero-desc">
+              Studio photobooth web bergaya retro-playful dari CuteBooth. Masuk dengan emailmu, pilih ukuran &amp; frame estetik favorit, ambil pose langsung lewat kamera, poles filter manual, hingga ekspor Photo Strip HD dan GIF Boomerang.
             </p>
-            <div class="hero-cta-row">
-              <button id="goToFlowBtn" type="button" class="y2k-btn btn-primary btn-lg">
-                📖 Lihat Alur Photobooth &amp; Mulai →
-              </button>
+            <div class="hero-badges-center" aria-hidden="true">
+              <span class="scallop-badge badge-peach">2×6 &amp; 4R</span>
+              <span class="scallop-badge badge-pink">LIVE FILTER</span>
+              <span class="scallop-badge badge-periwinkle">GIF &amp; QR</span>
+            </div>
+          </div>
+
+          <!-- Right Decorative Empty Photobooth Frames (Y2K Stars & Vintage Film) -->
+          <div class="hero-deco-col deco-right" data-parallax-speed="0.14" data-scroll-reveal="right" aria-hidden="true">
+            <span class="sparkle-float sp-3">✿</span>
+            <span class="sparkle-float sp-4">✦</span>
+
+            <!-- Empty Y2K Stars Frame Illustration -->
+            <div class="deco-frame-card deco-y2k">
+              <span class="deco-y2k-bar">★ CUTE.EXE</span>
+              <div class="deco-slot"></div>
+              <div class="deco-slot"></div>
+              <div class="deco-slot"></div>
+              <span class="deco-caption">y2k stars ★</span>
+            </div>
+
+            <!-- Empty Vintage Film Roll Illustration -->
+            <div class="deco-frame-card deco-film">
+              <span class="deco-film-tag">35mm • 400</span>
+              <div class="deco-slot"></div>
+              <div class="deco-slot"></div>
+              <span class="deco-film-tag">01A — 02A</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Papan Interaktif Contoh Hasil Jadi Setelah Foto -->
-      <div class="y2k-window showcase-window">
-        <div class="window-titlebar titlebar-lilac">
-          <div class="window-title-group">
-            <span>🖼️</span>
-            <h2 class="window-title">INTERACTIVE_SAMPLES — Sentuh, Miringkan &amp; Geser Contoh Photo Strip!</h2>
+      <!-- Checkerboard Divider Strip -->
+      <div class="checker-divider" aria-hidden="true"></div>
+
+      <!-- Section Alur Penggunaan (Blok Cherry Red #D62828) -->
+      <section id="homeFlowSection" class="cherry-section" aria-label="Alur Penggunaan Photobooth">
+        <div class="section-inner">
+          <div class="ticket-card" data-scroll-reveal="up" data-parallax-speed="-0.04">
+            <div class="ticket-header">
+              <div>
+                <span class="editorial-eyebrow">(ALUR PENGGUNAAN)</span>
+                <h2 class="section-heading">6 Langkah Seru di CuteBooth</h2>
+              </div>
+              <button id="homeStartPhotoBtn" type="button" class="btn-editorial btn-burgundy btn-pill-lg">
+                MULAI FOTO
+              </button>
+            </div>
+
+            <div class="ticket-steps-grid">
+              <div class="ticket-step-item is-active" tabindex="0">
+                <div class="step-circle-wrap">
+                  <svg class="lavender-ring" viewBox="0 0 70 70" aria-hidden="true">
+                    <path d="M35,6 C54,4 65,18 64,36 C63,54 48,65 31,64 C14,63 5,48 7,31 C9,14 21,8 35,6 Z" fill="none" stroke="#C5CBFF" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ticket-step-num">01</span>
+                </div>
+                <h3>Login Email</h3>
+                <p>Masuk dengan email agar riwayat foto tersimpan rapi.</p>
+              </div>
+
+              <div class="ticket-step-item" tabindex="0">
+                <div class="step-circle-wrap">
+                  <svg class="lavender-ring" viewBox="0 0 70 70" aria-hidden="true">
+                    <path d="M35,6 C54,4 65,18 64,36 C63,54 48,65 31,64 C14,63 5,48 7,31 C9,14 21,8 35,6 Z" fill="none" stroke="#C5CBFF" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ticket-step-num">02</span>
+                </div>
+                <h3>Ukuran &amp; Frame</h3>
+                <p>Pilih 2×6 Strip atau 4R Grid serta template frame.</p>
+              </div>
+
+              <div class="ticket-step-item" tabindex="0">
+                <div class="step-circle-wrap">
+                  <svg class="lavender-ring" viewBox="0 0 70 70" aria-hidden="true">
+                    <path d="M35,6 C54,4 65,18 64,36 C63,54 48,65 31,64 C14,63 5,48 7,31 C9,14 21,8 35,6 Z" fill="none" stroke="#C5CBFF" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ticket-step-num">03</span>
+                </div>
+                <h3>Foto Langsung</h3>
+                <p>Aktifkan filter live, timer, mirror, &amp; retake pose.</p>
+              </div>
+
+              <div class="ticket-step-item" tabindex="0">
+                <div class="step-circle-wrap">
+                  <svg class="lavender-ring" viewBox="0 0 70 70" aria-hidden="true">
+                    <path d="M35,6 C54,4 65,18 64,36 C63,54 48,65 31,64 C14,63 5,48 7,31 C9,14 21,8 35,6 Z" fill="none" stroke="#C5CBFF" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ticket-step-num">04</span>
+                </div>
+                <h3>Filter Manual</h3>
+                <p>Atur brightness, contrast, warmth, &amp; stiker.</p>
+              </div>
+
+              <div class="ticket-step-item" tabindex="0">
+                <div class="step-circle-wrap">
+                  <svg class="lavender-ring" viewBox="0 0 70 70" aria-hidden="true">
+                    <path d="M35,6 C54,4 65,18 64,36 C63,54 48,65 31,64 C14,63 5,48 7,31 C9,14 21,8 35,6 Z" fill="none" stroke="#C5CBFF" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ticket-step-num">05</span>
+                </div>
+                <h3>Edit GIF/Video</h3>
+                <p>Mode loop atau boomerang dengan kecepatan bebas.</p>
+              </div>
+
+              <div class="ticket-step-item" tabindex="0">
+                <div class="step-circle-wrap">
+                  <svg class="lavender-ring" viewBox="0 0 70 70" aria-hidden="true">
+                    <path d="M35,6 C54,4 65,18 64,36 C63,54 48,65 31,64 C14,63 5,48 7,31 C9,14 21,8 35,6 Z" fill="none" stroke="#C5CBFF" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ticket-step-num">06</span>
+                </div>
+                <h3>Hasil, QR &amp; Print</h3>
+                <p>Unduh HD, scan QR Code, atau cetak langsung.</p>
+              </div>
+            </div>
           </div>
-          <button id="resetHomeStripsBtn" type="button" class="icon-chip">↺ Rapikan Strip</button>
+
+          <!-- Slim Blush Pink Quick Email Login Bar inside Red Block -->
+          <form id="quickEmailForm" class="quick-email-bar" data-scroll-reveal="up" novalidate>
+            <span class="quick-bar-label">LOGIN CEPAT DENGAN EMAIL:</span>
+            <input id="quickEmailInput" type="email" class="y2k-input quick-email-input" placeholder="Masukkan email kamu (contoh: kamu@example.com)" aria-label="Email masuk cepat" />
+            <button id="quickEmailLoginBtn" type="submit" class="btn-editorial btn-burgundy btn-sm">
+              MASUK DENGAN EMAIL
+            </button>
+            <span id="quickEmailFeedback" class="quick-email-feedback hidden" role="status"></span>
+          </form>
         </div>
-        <div class="window-body">
-          <p class="helper-text">
-            Contoh strip di bawah sudah terisi 4 pose model setelah sesi photobooth. <strong>Sentuh / geser</strong> strip fotonya untuk menggerakkan posisi di meja studio, atau klik <strong>Pakai Frame</strong>!
-          </p>
-          <div id="homeInteractiveBoard" class="interactive-strip-board" aria-label="Papan contoh photo strip interaktif"></div>
-        </div>
-      </div>
+      </section>
     </section>
 
     <!-- ==================== STEP 2: ALUR PHOTOBOOTH (HALAMAN TERPISAH) ==================== -->
     <section id="stage-flow" class="stage-view" aria-label="Alur Penggunaan Photobooth">
-      <div class="y2k-window">
-        <div class="window-titlebar titlebar-lilac">
-          <div class="window-title-group">
-            <span>📖</span>
-            <h2 class="window-title">ALUR_PHOTOBOOTH — Panduan 4 Langkah &amp; Mulai Sesi</h2>
+      <div class="editorial-panel" data-scroll-reveal="up">
+        <div class="panel-header">
+          <div>
+            <span class="editorial-eyebrow">(ALUR PHOTOBOOTH)</span>
+            <h2 class="panel-title">Panduan Langkah &amp; Mulai Sesi</h2>
           </div>
-          <div class="window-controls" aria-hidden="true">
-            <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn win-close">×</span>
+          <span class="handwritten-note">wajib masuk dengan email sebelum mulai ✨</span>
+        </div>
+
+        <div class="flow-intro-banner">
+          <div>
+            <h3>Siap Memulai Sesi Foto di CuteBooth?</h3>
+            <p>Masuk dengan alamat emailmu, lalu pilih ukuran &amp; frame estetik terlebih dahulu sebelum kamera dibuka untuk mengambil pose!</p>
+          </div>
+          <div class="hero-cta-row">
+            <button id="flowStartPhotoBtn" type="button" class="btn-editorial btn-periwinkle btn-pill-lg">
+              MULAI FOTO
+            </button>
+            <button id="flowLoginBtn" type="button" class="btn-editorial btn-burgundy btn-pill-lg">
+              MASUK DENGAN EMAIL
+            </button>
           </div>
         </div>
 
-        <div class="window-body">
-          <div class="flow-intro-banner">
+        <div class="guide-grid">
+          <article class="guide-card" data-scroll-reveal="up">
+            <div class="guide-icon">👤</div>
+            <h3>1. Login Email</h3>
+            <p>Masuk dengan alamat email agar profil dan seluruh hasil photo strip serta GIF tersimpan rapi per akun.</p>
+          </article>
+          <article class="guide-card" data-scroll-reveal="up">
+            <div class="guide-icon">🖼️</div>
+            <h3>2. Pilih Ukuran &amp; Frame</h3>
+            <p>Tentukan ukuran 2×6 Strip atau 4R Grid serta pilih dari koleksi frame PNG, SVG, Korean Custom, atau upload sendiri.</p>
+          </article>
+          <article class="guide-card" data-scroll-reveal="up">
+            <div class="guide-icon">📷</div>
+            <h3>3. Foto Langsung</h3>
+            <p>Kamera terbuka dengan filter live (yang ikut tersimpan ke hasil!), timer 3s/5s/10s, mirror, dan fitur Retake per slot.</p>
+          </article>
+          <article class="guide-card" data-scroll-reveal="up">
+            <div class="guide-icon">🎨</div>
+            <h3>4. Filter, GIF &amp; QR</h3>
+            <p>Poles filter manual &amp; stiker geser, buat animasi GIF/Boomerang, lalu unduh HD, scan QR Code, atau cetak!</p>
+          </article>
+        </div>
+
+        <div class="step-footer-actions split">
+          <button id="backToHomeFromFlowBtn" type="button" class="btn-editorial btn-outline">← Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: PILIH UKURAN & FRAME (SEBELUM KAMERA) ==================== -->
+    <section id="stage-frame" class="stage-view" aria-label="Pilih Ukuran dan Frame Estetik">
+      <div class="two-col-layout">
+        <div class="editorial-panel">
+          <div class="panel-header">
             <div>
-              <h2>Cara Kerja Photobooth DiniBooth</h2>
-              <p>Ikuti 4 langkah mudah berikut dari pengambilan foto hingga cetak &amp; unduh GIF. Kamu bisa langsung mencoba sebagai Tamu atau masuk akun untuk menyimpan riwayat foto.</p>
-            </div>
-            <div class="hero-cta-row">
-              <button id="startNowGuestBtn" type="button" class="y2k-btn btn-primary btn-lg">
-                📸 Mulai Sekarang (Mode Tamu)
-              </button>
-              <button id="homeLoginBtn" type="button" class="y2k-btn btn-secondary">
-                👤 Masuk untuk Simpan Riwayat
-              </button>
+              <span class="editorial-eyebrow">(TAHAP 01 — UKURAN &amp; FRAME)</span>
+              <h2 class="panel-title">Pilih Ukuran &amp; Template Frame</h2>
             </div>
           </div>
 
-          <div class="guide-grid">
-            <article class="guide-card y2k-window">
-              <div class="guide-icon">📷</div>
-              <h3>1. Sesi Foto Langsung</h3>
-              <p>Pilih 3 atau 4 pose, atur countdown timer (3s / 5s / 10s), mirror, &amp; kamera depan/belakang. Tersedia Retake per slot foto.</p>
-            </article>
-            <article class="guide-card y2k-window">
-              <div class="guide-icon">🖼️</div>
-              <h3>2. Pilih Frame Estetik</h3>
-              <p>Pilih semua koleksi frame PNG &amp; SVG bawaan dalam ukuran Strip 2×6 atau Kartu 4R Grid, atau upload PNG buatanmu sendiri.</p>
-            </article>
-            <article class="guide-card y2k-window">
-              <div class="guide-icon">🎨</div>
-              <h3>3. Edit Filter &amp; Stiker</h3>
-              <p>Sesuaikan filter cepat &amp; slider Brightness, Contrast, Saturation, Warmth, Glow, lalu tempel stiker drag-and-drop serta catatan.</p>
-            </article>
-            <article class="guide-card y2k-window">
-              <div class="guide-icon">🎞️</div>
-              <h3>4. Video/GIF, QR &amp; Cetak</h3>
-              <p>Buat animasi GIF/Boomerang, scan QR Code, unduh PNG resolusi tinggi, atau cetak langsung berukuran 2×6 / 4R.</p>
-            </article>
-          </div>
-
-          <div class="step-footer-actions split">
-            <button id="backToHomeFromFlowBtn" type="button" class="y2k-btn btn-secondary">← Kembali ke Beranda</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== STEP 2: KAMERA BOOTH ==================== -->
-    <section id="stage-camera" class="stage-view" aria-label="Sesi Foto Langsung">
-      <div class="two-col-layout">
-        <div class="y2k-window">
-          <div class="window-titlebar titlebar-pink">
-            <div class="window-title-group">
-              <span>📷</span>
-              <h2 class="window-title">CAM_BOOTH.EXE — Live Camera</h2>
-            </div>
-            <div class="window-controls" aria-hidden="true">
-              <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn win-close">×</span>
-            </div>
-          </div>
-
-          <div class="window-body">
-            <div class="booth-statusbar">
-              <div class="shot-progress" id="shotProgress"></div>
-              <span class="status-badge" id="camStatusBadge">Siap mengambil foto ✨</span>
-            </div>
-
-            <div class="camera-stage">
-              <video id="cameraVideo" class="camera-video mirrored" autoplay playsinline muted></video>
-              <canvas id="demoVideoCanvas" class="camera-video mirrored hidden" width="640" height="480"></canvas>
-
-              <div class="viewfinder-hud" aria-hidden="true">
-                <span class="vf-corner vf-tl"></span>
-                <span class="vf-corner vf-tr"></span>
-                <span class="vf-corner vf-bl"></span>
-                <span class="vf-corner vf-br"></span>
-                <span class="vf-rec" id="vfRec">● LIVE</span>
-                <span class="vf-filter-tag" id="vfFilterTag">Original</span>
-              </div>
-
-              <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="polite">
-                <span id="countdownNumber" class="countdown-number">3</span>
-                <span id="countdownSub" class="countdown-sub">Pose 1 / 4</span>
-              </div>
-
-              <div id="cameraPrompt" class="camera-prompt">
-                <div class="prompt-card">
-                  <div class="prompt-emoji">🎀📷✨</div>
-                  <h3 id="promptTitle">Nyalakan Kamera Photobooth</h3>
-                  <p id="promptDesc">Izinkan akses kamera browser atau gunakan Mode Demo jika perangkat tidak memiliki webcam.</p>
-                  <div class="prompt-actions">
-                    <button id="enableCameraBtn" type="button" class="y2k-btn btn-primary">Aktifkan Kamera</button>
-                    <button id="demoModeBtn" type="button" class="y2k-btn btn-secondary">Coba Mode Demo (Tanpa Kamera)</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Camera Controls -->
-            <div class="controls-panel">
-              <div class="control-row">
-                <div class="control-group">
-                  <span class="control-label">🖼️ Pose</span>
-                  <div class="segmented-group" role="group" aria-label="Jumlah Pose">
-                    <button type="button" class="seg-btn" data-pose-count="3">3 Foto</button>
-                    <button type="button" class="seg-btn active" data-pose-count="4">4 Foto</button>
-                  </div>
-                </div>
-
-                <div class="control-group">
-                  <span class="control-label">⏱ Timer</span>
-                  <div class="segmented-group" role="group" aria-label="Timer">
-                    <button type="button" class="seg-btn active" data-timer="3">3s</button>
-                    <button type="button" class="seg-btn" data-timer="5">5s</button>
-                    <button type="button" class="seg-btn" data-timer="10">10s</button>
-                  </div>
-                </div>
-
-                <div class="control-group">
-                  <button id="mirrorToggleBtn" type="button" class="toggle-pill active" aria-pressed="true">
-                    🪞 Mirror ON
-                  </button>
-                  <button id="switchCameraBtn" type="button" class="toggle-pill" title="Ganti Kamera Depan/Belakang">
-                    🔄 Switch Cam
-                  </button>
+          <div class="panel-body">
+            <div class="control-row">
+              <div class="control-group full-width" style="flex:1 1 240px;">
+                <span class="control-label">UKURAN CETAK / LAYOUT KANVAS</span>
+                <div class="segmented-group" role="group" aria-label="Pilih Layout">
+                  <button type="button" class="seg-btn active" data-layout="strip2x6">Strip 2×6 (600×1800)</button>
+                  <button type="button" class="seg-btn" data-layout="grid4r">Kartu 4R Grid (1200×1800)</button>
                 </div>
               </div>
 
-              <div class="control-group full-width">
-                <span class="control-label">🎨 Filter Kamera Live</span>
-                <div class="filter-pills" id="cameraFilterPills">
-                  <button type="button" class="filter-btn active" data-cam-filter="original">Original</button>
-                  <button type="button" class="filter-btn" data-cam-filter="soft-glow">Soft Glow</button>
-                  <button type="button" class="filter-btn" data-cam-filter="bw-contrast">B&amp;W High Contrast</button>
-                  <button type="button" class="filter-btn" data-cam-filter="vintage-warm">Vintage Warm 90s</button>
-                  <button type="button" class="filter-btn" data-cam-filter="cool-y2k">Cool Y2K</button>
+              <div class="control-group full-width" style="flex:0 1 auto;">
+                <span class="control-label">JUMLAH POSE</span>
+                <div class="segmented-group" role="group" aria-label="Jumlah Pose">
+                  <button type="button" class="seg-btn" data-pose-count="3">3 Foto</button>
+                  <button type="button" class="seg-btn active" data-pose-count="4">4 Foto</button>
                 </div>
-              </div>
-
-              <div class="action-bar">
-                <button id="startBoothBtn" type="button" class="y2k-btn btn-shutter">
-                  <span class="shutter-dot"></span>
-                  <span id="startBoothLabel">Mulai Foto (4 Pose)</span>
-                </button>
-                <button id="retakeAllBtn" type="button" class="y2k-btn btn-retake" disabled>
-                  ↺ Retake Semua
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Sidebar: Thumbnail Slots & Next Step -->
-        <aside class="y2k-window">
-          <div class="window-titlebar titlebar-lilac">
-            <div class="window-title-group">
-              <span>🎞️</span>
-              <h2 class="window-title">POSE_SLOTS — Pratinjau &amp; Retake</h2>
-            </div>
-          </div>
-          <div class="window-body">
-            <p class="helper-text">Klik <strong>↻ Retake</strong> pada foto mana saja jika ingin mengulang pose tersebut tanpa mengulang semua.</p>
-            <div class="thumbs-grid-vertical" id="thumbsGrid"></div>
-
-            <div class="step-footer-actions">
-              <button id="toFrameStepBtn" type="button" class="y2k-btn btn-primary btn-full" disabled>
-                Lanjut Pilih Frame →
-              </button>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================== STEP 3: PILIH FRAME ==================== -->
-    <section id="stage-frame" class="stage-view" aria-label="Pilih Frame Estetik">
-      <div class="two-col-layout">
-        <div class="y2k-window">
-          <div class="window-titlebar titlebar-lilac">
-            <div class="window-title-group">
-              <span>🖼️</span>
-              <h2 class="window-title">FRAME_PICKER — Template Estetik</h2>
-            </div>
-          </div>
-
-          <div class="window-body">
-            <div class="control-group full-width">
-              <span class="control-label">📐 Ukuran Cetak / Layout Kanvas</span>
-              <div class="segmented-group" role="group" aria-label="Pilih Layout">
-                <button type="button" class="seg-btn active" data-layout="strip2x6">Strip 2×6 (600×1800)</button>
-                <button type="button" class="seg-btn" data-layout="grid4r">Kartu 4R Grid (1200×1800)</button>
               </div>
             </div>
 
             <div class="control-group full-width">
-              <span class="control-label">✨ Koleksi Lengkap Semua Frame (Pratinjau Penuh)</span>
+              <span class="control-label">KOLEKSI LENGKAP SEMUA FRAME (PRATINJAU PENUH)</span>
               <div class="frame-catalog-grid" id="frameCatalogGrid">
-                <button type="button" class="frame-card active" data-frame="receipt">
+                <button type="button" class="frame-card active" data-frame="choco-bear">
+                  <div class="frame-full-preview-wrap">
+                    <img class="frame-full-thumb" src="assets/frames/frame-choco-bear.png" alt="Preview lengkap Choco Bear" />
+                  </div>
+                  <div class="frame-card-info">
+                    <strong>Choco Bear</strong>
+                    <small>4 foto • 548×1071</small>
+                  </div>
+                </button>
+                <button type="button" class="frame-card" data-frame="airmail-memories">
+                  <div class="frame-full-preview-wrap">
+                    <img class="frame-full-thumb" src="assets/frames/frame-airmail-memories.png" alt="Preview lengkap Airmail Memories" />
+                  </div>
+                  <div class="frame-card-info">
+                    <strong>Airmail Memories</strong>
+                    <small>3 foto • 493×1268</small>
+                  </div>
+                </button>
+                <button type="button" class="frame-card" data-frame="burgundy-ticket">
+                  <div class="frame-full-preview-wrap">
+                    <img class="frame-full-thumb" src="assets/frames/frame-burgundy-ticket.png" alt="Preview lengkap Burgundy Ticket" />
+                  </div>
+                  <div class="frame-card-info">
+                    <strong>Burgundy Ticket</strong>
+                    <small>3 foto oval • 379×1104</small>
+                  </div>
+                </button>
+                <button type="button" class="frame-card" data-frame="hollywood-film">
+                  <div class="frame-full-preview-wrap">
+                    <img class="frame-full-thumb" src="assets/frames/frame-hollywood-film.png" alt="Preview lengkap Hollywood Film" />
+                  </div>
+                  <div class="frame-card-info">
+                    <strong>Hollywood Film</strong>
+                    <small>3 foto • 620×1261</small>
+                  </div>
+                </button>
+                <button type="button" class="frame-card" data-frame="receipt">
                   <div class="frame-full-preview-wrap">
                     <img class="frame-full-thumb" src="assets/frames/Code_Generated_Image.png" alt="Preview lengkap Snap Receipt" />
                   </div>
@@ -422,7 +462,7 @@
 
             <!-- Korean Minimalist Color Picker -->
             <div id="koreanOptionsPanel" class="sub-panel hidden">
-              <span class="control-label">🎨 Warna Dasar Korean Minimalist</span>
+              <span class="control-label">WARNA DASAR KOREAN MINIMALIST</span>
               <div class="color-swatches-row">
                 <button type="button" class="color-swatch-btn" data-kcolor="#FFFFFF" style="background:#FFFFFF;" title="Putih"></button>
                 <button type="button" class="color-swatch-btn" data-kcolor="#1C1C1F" style="background:#1C1C1F;" title="Hitam"></button>
@@ -437,9 +477,9 @@
 
             <!-- Upload Custom PNG Frame -->
             <div class="sub-panel">
-              <span class="control-label">📤 Upload Frame PNG Sendiri (Overlay Transparan)</span>
+              <span class="control-label">UPLOAD FRAME PNG SENDIRI (OVERLAY TRANSPARAN)</span>
               <div class="upload-row">
-                <label class="y2k-btn btn-secondary btn-small file-upload-btn">
+                <label class="btn-editorial btn-outline btn-sm file-upload-btn">
                   Pilih File PNG
                   <input type="file" id="customFrameUpload" accept="image/png" hidden />
                 </label>
@@ -449,20 +489,20 @@
             </div>
 
             <div class="step-footer-actions split">
-              <button id="backToCameraBtn" type="button" class="y2k-btn btn-secondary">← Kamera</button>
-              <button id="toEditorStepBtn" type="button" class="y2k-btn btn-primary">Lanjut Edit Foto →</button>
+              <button id="backToFlowBtn" type="button" class="btn-editorial btn-outline">← Kembali ke Alur</button>
+              <button id="toCameraStepBtn" type="button" class="btn-editorial btn-burgundy">Lanjut ke Kamera →</button>
             </div>
           </div>
         </div>
 
-        <aside class="y2k-window preview-aside">
-          <div class="window-titlebar titlebar-pink">
-            <div class="window-title-group">
-              <span>👀</span>
-              <h2 class="window-title">PREVIEW_FRAME</h2>
+        <aside class="editorial-panel preview-aside">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(PRATINJAU STRIP)</span>
+              <h2 class="panel-title">Preview Frame</h2>
             </div>
           </div>
-          <div class="window-body">
+          <div class="panel-body">
             <div class="strip-preview-stage">
               <div class="strip-paper-shadow" id="frameCanvasWrapper">
                 <canvas id="framePreviewCanvas" width="600" height="1800"></canvas>
@@ -473,21 +513,146 @@
       </div>
     </section>
 
-    <!-- ==================== STEP 4: EDIT FOTO & FILTER MANUAL ==================== -->
+    <!-- ==================== STEP 4: KAMERA BOOTH (SETELAH PILIH UKURAN & FRAME) ==================== -->
+    <section id="stage-camera" class="stage-view" aria-label="Sesi Foto Langsung">
+      <div class="two-col-layout">
+        <div class="editorial-panel">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(TAHAP 02 — KAMERA)</span>
+              <h2 class="panel-title">Live Camera Booth</h2>
+            </div>
+            <span class="status-badge" id="camStatusBadge">Siap mengambil foto ✨</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="booth-statusbar">
+              <div class="shot-progress" id="shotProgress"></div>
+              <span class="active-frame-chip" id="activeFrameInfoBadge">Frame: Snap Receipt • Strip 2×6</span>
+            </div>
+
+            <div class="camera-stage">
+              <video id="cameraVideo" class="camera-video mirrored" autoplay playsinline muted></video>
+              <canvas id="demoVideoCanvas" class="camera-video mirrored hidden" width="640" height="480"></canvas>
+
+              <div class="viewfinder-hud" aria-hidden="true">
+                <span class="vf-corner vf-tl"></span>
+                <span class="vf-corner vf-tr"></span>
+                <span class="vf-corner vf-bl"></span>
+                <span class="vf-corner vf-br"></span>
+                <span class="vf-rec" id="vfRec">● LIVE</span>
+                <span class="vf-filter-tag" id="vfFilterTag">Original</span>
+              </div>
+
+              <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="polite">
+                <span id="countdownNumber" class="countdown-number">3</span>
+                <span id="countdownSub" class="countdown-sub">Pose 1 / 4</span>
+              </div>
+
+              <div id="cameraPrompt" class="camera-prompt">
+                <div class="prompt-card">
+                  <div class="prompt-emoji">🎀📷✨</div>
+                  <h3 id="promptTitle">Nyalakan Kamera Photobooth</h3>
+                  <p id="promptDesc">Izinkan akses kamera browser atau gunakan kamera simulasi jika perangkat ini tidak memiliki webcam fisik.</p>
+                  <div class="prompt-actions">
+                    <button id="enableCameraBtn" type="button" class="btn-editorial btn-burgundy">Aktifkan Kamera</button>
+                    <button id="demoModeBtn" type="button" class="btn-editorial btn-periwinkle">Gunakan Kamera Simulasi (Tanpa Webcam)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Camera Controls -->
+            <div class="controls-panel">
+              <div class="control-row">
+                <div class="control-group">
+                  <span class="control-label">POSE</span>
+                  <div class="segmented-group" role="group" aria-label="Jumlah Pose Kamera">
+                    <button type="button" class="seg-btn" data-pose-count="3">3 Foto</button>
+                    <button type="button" class="seg-btn active" data-pose-count="4">4 Foto</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">TIMER</span>
+                  <div class="segmented-group" role="group" aria-label="Timer">
+                    <button type="button" class="seg-btn active" data-timer="3">3s</button>
+                    <button type="button" class="seg-btn" data-timer="5">5s</button>
+                    <button type="button" class="seg-btn" data-timer="10">10s</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <button id="mirrorToggleBtn" type="button" class="toggle-pill active" aria-pressed="true">
+                    🪞 Mirror ON
+                  </button>
+                  <button id="switchCameraBtn" type="button" class="toggle-pill" title="Ganti Kamera Depan/Belakang">
+                    🔄 Switch Cam
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group full-width">
+                <span class="control-label">FILTER KAMERA LIVE (TERSAVE KE HASIL FOTO)</span>
+                <div class="filter-pills" id="cameraFilterPills">
+                  <button type="button" class="filter-btn active" data-cam-filter="original">Original</button>
+                  <button type="button" class="filter-btn" data-cam-filter="soft-glow">Soft Glow</button>
+                  <button type="button" class="filter-btn" data-cam-filter="bw-contrast">B&amp;W High Contrast</button>
+                  <button type="button" class="filter-btn" data-cam-filter="vintage-warm">Vintage Warm 90s</button>
+                  <button type="button" class="filter-btn" data-cam-filter="cool-y2k">Cool Y2K</button>
+                </div>
+              </div>
+
+              <div class="action-bar">
+                <button id="startBoothBtn" type="button" class="btn-editorial btn-cherry btn-shutter">
+                  <span class="shutter-dot"></span>
+                  <span id="startBoothLabel">Mulai Foto (4 Pose)</span>
+                </button>
+                <button id="retakeAllBtn" type="button" class="btn-editorial btn-outline" disabled>
+                  ↺ Retake Semua
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Thumbnail Slots & Next Step -->
+        <aside class="editorial-panel">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(HASIL JEPRETAN)</span>
+              <h2 class="panel-title">Pratinjau &amp; Retake</h2>
+            </div>
+          </div>
+          <div class="panel-body">
+            <p class="helper-text">Filter live yang aktif saat jepretan langsung tersimpan pada foto. Klik <strong>↻ Retake</strong> pada slot mana saja untuk mengulang pose.</p>
+            <div class="thumbs-grid-vertical" id="thumbsGrid"></div>
+
+            <div class="step-footer-actions split">
+              <button id="backToFrameFromCamBtn" type="button" class="btn-editorial btn-outline">← Ubah Frame</button>
+              <button id="toEditorStepBtn" type="button" class="btn-editorial btn-burgundy" disabled>
+                Lanjut Edit Foto →
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 5: EDIT FOTO & FILTER MANUAL ==================== -->
     <section id="stage-editor" class="stage-view" aria-label="Edit Foto, Filter Manual, dan Stiker">
       <div class="two-col-layout">
-        <div class="y2k-window">
-          <div class="window-titlebar titlebar-pink">
-            <div class="window-title-group">
-              <span>🎨</span>
-              <h2 class="window-title">PHOTO_EDITOR — Filter Manual &amp; Stiker</h2>
+        <div class="editorial-panel">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(TAHAP 03 — EDITOR)</span>
+              <h2 class="panel-title">Filter Manual &amp; Stiker</h2>
             </div>
           </div>
 
-          <div class="window-body">
-            <!-- Quick Filter Presets -->
+          <div class="panel-body">
             <div class="control-group full-width">
-              <span class="control-label">✨ Preset Filter Cepat</span>
+              <span class="control-label">PRESET FILTER TAMBAHAN</span>
               <div class="filter-pills" id="editorFilterPills">
                 <button type="button" class="filter-btn active" data-editor-preset="original">Original</button>
                 <button type="button" class="filter-btn" data-editor-preset="soft-glow">Soft Glow</button>
@@ -497,10 +662,9 @@
               </div>
             </div>
 
-            <!-- 5 Manual Sliders -->
             <div class="sliders-box">
               <div class="sliders-header">
-                <span class="control-label">🎚️ Atur Filter Manual</span>
+                <span class="control-label">ATUR FILTER MANUAL</span>
                 <button id="resetFiltersBtn" type="button" class="icon-chip">↺ Reset Filter</button>
               </div>
 
@@ -531,10 +695,9 @@
               </div>
             </div>
 
-            <!-- Stickers & Custom Note -->
             <div class="sub-panel">
               <div class="sliders-header">
-                <span class="control-label">🧸 Tambah Stiker Lucu (Klik &amp; Geser di Kanvas)</span>
+                <span class="control-label">TAMBAH STIKER LUCU (KLIK &amp; GESER DI KANVAS)</span>
                 <button id="clearStickersBtn" type="button" class="icon-chip">Hapus Stiker</button>
               </div>
               <div class="sticker-palette" id="stickerPalette">
@@ -558,7 +721,7 @@
             </div>
 
             <div class="sub-panel">
-              <span class="control-label">✍️ Catatan Kecil &amp; Tanggal</span>
+              <span class="control-label">CATATAN KECIL &amp; TANGGAL</span>
               <div class="note-row">
                 <input id="customNoteInput" type="text" class="y2k-input" maxlength="32" placeholder="Contoh: Besties Forever! ♡" />
                 <label class="date-toggle">
@@ -569,20 +732,20 @@
             </div>
 
             <div class="step-footer-actions split">
-              <button id="backToFrameBtn" type="button" class="y2k-btn btn-secondary">← Pilih Frame</button>
-              <button id="toGifStepBtn" type="button" class="y2k-btn btn-primary">Lanjut Video / GIF →</button>
+              <button id="backToCameraBtn" type="button" class="btn-editorial btn-outline">← Kamera</button>
+              <button id="toGifStepBtn" type="button" class="btn-editorial btn-burgundy">Lanjut Video / GIF →</button>
             </div>
           </div>
         </div>
 
-        <aside class="y2k-window preview-aside">
-          <div class="window-titlebar titlebar-lilac">
-            <div class="window-title-group">
-              <span>✂️</span>
-              <h2 class="window-title">INTERACTIVE_CANVAS (Geser Stiker)</h2>
+        <aside class="editorial-panel preview-aside">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(KANVAS INTERAKTIF)</span>
+              <h2 class="panel-title">Geser Stiker</h2>
             </div>
           </div>
-          <div class="window-body">
+          <div class="panel-body">
             <div class="strip-preview-stage">
               <div class="strip-paper-shadow" id="editorCanvasWrapper">
                 <canvas id="editorCanvas" width="600" height="1800"></canvas>
@@ -593,20 +756,20 @@
       </div>
     </section>
 
-    <!-- ==================== STEP 5: EDIT VIDEO / GIF ==================== -->
+    <!-- ==================== STEP 6: EDIT VIDEO / GIF ==================== -->
     <section id="stage-gif" class="stage-view" aria-label="Edit Video dan GIF Animasi">
       <div class="two-col-layout">
-        <div class="y2k-window">
-          <div class="window-titlebar titlebar-lilac">
-            <div class="window-title-group">
-              <span>🎞️</span>
-              <h2 class="window-title">GIF_STUDIO.EXE — Animasi &amp; Boomerang</h2>
+        <div class="editorial-panel">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(TAHAP 04 — ANIMASI)</span>
+              <h2 class="panel-title">Video / GIF Studio</h2>
             </div>
           </div>
 
-          <div class="window-body">
+          <div class="panel-body">
             <div class="control-group full-width">
-              <span class="control-label">⚡ Kecepatan Animasi (Speed / Delay)</span>
+              <span class="control-label">KECEPATAN ANIMASI (SPEED / DELAY)</span>
               <div class="segmented-group" role="group" aria-label="Kecepatan GIF">
                 <button type="button" class="seg-btn" data-gif-speed="800">Lambat (800ms)</button>
                 <button type="button" class="seg-btn active" data-gif-speed="450">Normal (450ms)</button>
@@ -615,7 +778,7 @@
             </div>
 
             <div class="control-group full-width">
-              <span class="control-label">🔁 Mode Putar</span>
+              <span class="control-label">MODE PUTAR</span>
               <div class="segmented-group" role="group" aria-label="Mode Putar">
                 <button type="button" class="seg-btn active" data-gif-mode="loop">Normal Loop (1-2-3-4)</button>
                 <button type="button" class="seg-btn" data-gif-mode="boomerang">Boomerang (1-2-3-4-3-2)</button>
@@ -623,7 +786,7 @@
             </div>
 
             <div class="control-group full-width">
-              <span class="control-label">🎨 Filter Khusus Video / GIF</span>
+              <span class="control-label">FILTER KHUSUS VIDEO / GIF</span>
               <div class="filter-pills" id="gifFilterPills">
                 <button type="button" class="filter-btn active" data-gif-filter="original">Original</button>
                 <button type="button" class="filter-btn" data-gif-filter="soft-glow">Soft Glow</button>
@@ -654,20 +817,20 @@
             </div>
 
             <div class="step-footer-actions split">
-              <button id="backToEditorBtn" type="button" class="y2k-btn btn-secondary">← Edit Foto</button>
-              <button id="toResultStepBtn" type="button" class="y2k-btn btn-primary">Lihat Hasil Akhir →</button>
+              <button id="backToEditorBtn" type="button" class="btn-editorial btn-outline">← Edit Foto</button>
+              <button id="toResultStepBtn" type="button" class="btn-editorial btn-burgundy">Lihat Hasil Akhir →</button>
             </div>
           </div>
         </div>
 
-        <aside class="y2k-window preview-aside">
-          <div class="window-titlebar titlebar-pink">
-            <div class="window-title-group">
-              <span>▶</span>
-              <h2 class="window-title">LIVE_ANIMATION_PREVIEW</h2>
+        <aside class="editorial-panel preview-aside">
+          <div class="panel-header">
+            <div>
+              <span class="editorial-eyebrow">(PRATINJAU LOOP)</span>
+              <h2 class="panel-title">Live Animation</h2>
             </div>
           </div>
-          <div class="window-body">
+          <div class="panel-body">
             <div class="gif-stage">
               <canvas id="gifPreviewCanvas" width="480" height="360"></canvas>
             </div>
@@ -677,33 +840,29 @@
       </div>
     </section>
 
-    <!-- ==================== STEP 6: HASIL AKHIR, QR, CETAK ==================== -->
+    <!-- ==================== STEP 7: HASIL AKHIR, QR, CETAK ==================== -->
     <section id="stage-result" class="stage-view" aria-label="Hasil Akhir Photobooth">
-      <div class="y2k-window">
-        <div class="window-titlebar titlebar-pink">
-          <div class="window-title-group">
-            <span>🎉</span>
-            <h2 class="window-title">FINAL_OUTPUT — Photo Strip, GIF, QR Code &amp; Print</h2>
+      <div class="editorial-panel">
+        <div class="panel-header">
+          <div>
+            <span class="editorial-eyebrow">(TAHAP 05 — SELESAI)</span>
+            <h2 class="panel-title">Photo Strip, GIF, QR Code &amp; Print</h2>
           </div>
-          <div class="window-controls" aria-hidden="true">
-            <span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn win-close">×</span>
-          </div>
+          <span class="handwritten-note">yay! momen kamu sudah siap 🎉</span>
         </div>
 
-        <div class="window-body">
+        <div class="panel-body">
           <div class="result-grid">
-            <!-- Left: Final Photo Strip PNG -->
             <div class="result-card">
               <h3>🖼️ Photo Strip Final (PNG HD)</h3>
               <div class="result-media-box">
                 <img id="finalStripImg" alt="Hasil Photo Strip PNG" />
               </div>
-              <button id="downloadPngBtn" type="button" class="y2k-btn btn-download btn-full">
+              <button id="downloadPngBtn" type="button" class="btn-editorial btn-burgundy btn-full">
                 ⬇ Download Foto (PNG HD)
               </button>
             </div>
 
-            <!-- Middle: Final GIF / Video -->
             <div class="result-card">
               <h3>🎞️ Animasi GIF / Video Loop</h3>
               <div class="result-media-box">
@@ -711,32 +870,35 @@
                 <p id="gifBuildStatus" class="helper-text center">Memproses GIF...</p>
               </div>
               <div class="result-btn-stack">
-                <button id="downloadGifBtn" type="button" class="y2k-btn btn-primary btn-full" disabled>
+                <button id="downloadGifBtn" type="button" class="btn-editorial btn-periwinkle btn-full" disabled>
                   ⬇ Download GIF Animasi (.gif)
                 </button>
-                <button id="downloadWebmBtn" type="button" class="y2k-btn btn-secondary btn-full">
+                <button id="downloadWebmBtn" type="button" class="btn-editorial btn-outline btn-full">
                   🎬 Rekam &amp; Unduh Video (.webm)
                 </button>
               </div>
             </div>
 
-            <!-- Right: QR Code, Print & New Session -->
             <div class="result-card">
               <h3>📱 QR Code &amp; Cetak Foto</h3>
               <div class="qr-box">
-                <canvas id="qrCanvas" width="200" height="200" aria-label="QR Code Sesi Foto"></canvas>
-                <p id="qrInfoText" class="qr-info">Scan untuk membuka tautan sesi photobooth.</p>
+                <div id="qrLoadingBox" class="qr-loading hidden">
+                  <span class="qr-spinner" aria-hidden="true"></span>
+                  <span>Menyiapkan QR Code...</span>
+                </div>
+                <canvas id="qrCanvas" width="320" height="320" aria-label="QR Code Sesi Foto"></canvas>
+                <p id="qrInfoText" class="qr-info">Menyiapkan QR Code untuk dibuka dari HP...</p>
                 <div class="qr-actions-row">
-                  <button id="regenQrBtn" type="button" class="icon-chip">🔄 Buat Link / QR</button>
-                  <button id="copyShareLinkBtn" type="button" class="icon-chip">📋 Salin Link</button>
+                  <button id="downloadQrBtn" type="button" class="icon-chip" disabled>⬇ Unduh QR (PNG)</button>
+                  <button id="copyShareLinkBtn" type="button" class="icon-chip" disabled>📋 Salin Link Download</button>
                 </div>
               </div>
 
               <div class="result-btn-stack">
-                <button id="printPhotoBtn" type="button" class="y2k-btn btn-lilac btn-full">
+                <button id="printPhotoBtn" type="button" class="btn-editorial btn-blush btn-full">
                   🖨 Cetak Foto (2×6 / 4R Print)
                 </button>
-                <button id="retakeSessionBtn" type="button" class="y2k-btn btn-retake btn-full">
+                <button id="retakeSessionBtn" type="button" class="btn-editorial btn-outline btn-full">
                   📸 Ambil Foto Lagi
                 </button>
               </div>
@@ -744,70 +906,119 @@
           </div>
 
           <div class="step-footer-actions split">
-            <button id="backToGifBtn" type="button" class="y2k-btn btn-secondary">← Edit Video / GIF</button>
-            <button id="saveToHistoryManualBtn" type="button" class="y2k-btn btn-secondary hidden">💾 Simpan ke Riwayat</button>
+            <button id="backToGifBtn" type="button" class="btn-editorial btn-outline">← Edit Video / GIF</button>
+            <button id="viewProfileHistoryBtn" type="button" class="btn-editorial btn-periwinkle">🗂️ Buka Profil &amp; Riwayat</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN KHUSUS PROFIL & RIWAYAT FOTO ==================== -->
+    <section id="stage-profile" class="stage-view" aria-label="Halaman Profil dan Riwayat Foto">
+      <div class="editorial-panel">
+        <div class="panel-header">
+          <div>
+            <span class="editorial-eyebrow">(AKUN &amp; GALERI)</span>
+            <h2 class="panel-title">Profil &amp; Riwayat Foto</h2>
+          </div>
+          <button id="profileBackHomeBtn" type="button" class="btn-editorial btn-outline btn-sm">← Beranda</button>
+        </div>
+
+        <div class="panel-body">
+          <!-- Profile Header Card -->
+          <div id="profileInfoCard" class="profile-summary-card">
+            <div class="profile-identity">
+              <div id="profilePageAvatar" class="profile-avatar-lg">C</div>
+              <div>
+                <h3 id="profilePageName" class="profile-name">CuteUser</h3>
+                <p id="profilePageEmail" class="profile-email">user@example.com</p>
+                <span id="profilePageStats" class="profile-stats-pill">0 foto tersimpan</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button id="profileStartNewBtn" type="button" class="btn-editorial btn-periwinkle btn-sm">📸 Foto Baru</button>
+              <button id="profileLogoutBtn" type="button" class="btn-editorial btn-outline btn-sm">Keluar / Logout</button>
+            </div>
+          </div>
+
+          <!-- Gallery Grid -->
+          <div id="profileHistoryGrid" class="history-grid"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="y2k-footer no-print">
-    <span>DiniBooth Interactive Studio • 100% Client-Side (WebRTC + HTML5 Canvas + GIF89a + QR)</span>
+  <footer class="editorial-footer no-print">
+    <span>CuteBooth Editorial Studio • 100% Client-Side (WebRTC + HTML5 Canvas + GIF89a + QR)</span>
   </footer>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- Login Modal -->
+  <!-- Minimalist Editorial Email Login Modal -->
   <div id="loginModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="y2k-window modal-card">
-      <div class="window-titlebar titlebar-lilac">
-        <div class="window-title-group">
-          <span>👤</span>
-          <h2 id="loginModalTitle" class="window-title">LOGIN_PROFIL.EXE</h2>
-        </div>
-        <button id="closeLoginModalBtn" type="button" class="win-btn win-close" aria-label="Tutup">×</button>
+    <div class="editorial-panel modal-card login-modal-card">
+      <div class="modal-titlebar">
+        <h2 id="loginModalTitle" class="modal-title">Masuk dengan Email</h2>
+        <button id="closeLoginModalBtn" type="button" class="modal-close-btn" aria-label="Tutup">×</button>
       </div>
-      <form id="loginForm" class="window-body">
-        <p class="helper-text">Masuk dengan akun lokal browser agar seluruh hasil Photo Strip &amp; GIF otomatis tersimpan di Riwayat Foto Anda.</p>
-        <label class="field-label">
-          Nama Panggilan
-          <input id="loginNameInput" type="text" class="y2k-input" required placeholder="Contoh: Dini" />
+      <form id="loginForm" class="panel-body login-modal-body" novalidate>
+        <p id="loginSubtitleText" class="login-subtitle">Masuk dengan email untuk mulai memotret serta menyimpan profil &amp; riwayat fotomu.</p>
+
+        <div id="loginErrorMsg" class="login-error hidden" role="alert"></div>
+
+        <label class="field-label" for="loginEmailInput">
+          <span>Email</span>
+          <input id="loginEmailInput" type="email" class="y2k-input" autocomplete="email" required placeholder="kamu@example.com" />
         </label>
-        <label class="field-label">
-          Email
-          <input id="loginEmailInput" type="email" class="y2k-input" required placeholder="dini@example.com" />
+
+        <label class="field-label" for="loginNameInput">
+          <span>Nama Panggilan <small class="field-optional">(opsional)</small></span>
+          <input id="loginNameInput" type="text" class="y2k-input" autocomplete="name" maxlength="28" placeholder="Otomatis dari email jika kosong" />
         </label>
-        <div class="field-label">
-          Warna Avatar
+
+        <div class="avatar-picker-row">
+          <span class="avatar-picker-label">Warna Avatar</span>
           <div class="color-swatches-row" id="avatarColorPicker">
-            <button type="button" class="color-swatch-btn active" data-avatar="#ff85b3" style="background:#ff85b3;"></button>
-            <button type="button" class="color-swatch-btn" data-avatar="#a78bfa" style="background:#a78bfa;"></button>
-            <button type="button" class="color-swatch-btn" data-avatar="#60d3d8" style="background:#60d3d8;"></button>
-            <button type="button" class="color-swatch-btn" data-avatar="#f59e0b" style="background:#f59e0b;"></button>
+            <button type="button" class="color-swatch-btn active" data-avatar="#ff85b3" style="background:#ff85b3;" aria-label="Pink"></button>
+            <button type="button" class="color-swatch-btn" data-avatar="#a78bfa" style="background:#a78bfa;" aria-label="Lavender"></button>
+            <button type="button" class="color-swatch-btn" data-avatar="#60d3d8" style="background:#60d3d8;" aria-label="Sky"></button>
+            <button type="button" class="color-swatch-btn" data-avatar="#f59e0b" style="background:#f59e0b;" aria-label="Peach"></button>
           </div>
         </div>
-        <div class="action-bar">
-          <button type="submit" class="y2k-btn btn-primary btn-full">Masuk &amp; Simpan Riwayat</button>
-        </div>
+
+        <button type="submit" class="btn-editorial btn-burgundy btn-login-submit">Masuk</button>
       </form>
     </div>
   </div>
 
-  <!-- History Modal -->
-  <div id="historyModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
-    <div class="y2k-window modal-card modal-wide">
-      <div class="window-titlebar titlebar-pink">
-        <div class="window-title-group">
-          <span>🗂️</span>
-          <h2 id="historyModalTitle" class="window-title">GALLERY_HISTORY — Riwayat Foto Tersimpan</h2>
-        </div>
-        <button id="closeHistoryModalBtn" type="button" class="win-btn win-close" aria-label="Tutup">×</button>
+  <!-- Lightbox Modal for "Lihat" on Profil & Riwayat Foto -->
+  <div id="lightboxModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="editorial-panel modal-card modal-wide">
+      <div class="modal-titlebar">
+        <h2 id="lightboxTitle" class="modal-title">Lihat Hasil Foto</h2>
+        <button id="closeLightboxBtn" type="button" class="modal-close-btn" aria-label="Tutup">×</button>
       </div>
-      <div class="window-body">
-        <div id="historyList" class="history-grid"></div>
+      <div class="panel-body lightbox-body">
+        <div class="lightbox-media-row">
+          <div class="lightbox-box">
+            <span class="control-label">PHOTO STRIP PNG</span>
+            <img id="lightboxStripImg" alt="Preview Photo Strip" />
+          </div>
+          <div id="lightboxGifBox" class="lightbox-box hidden">
+            <span class="control-label">ANIMASI GIF</span>
+            <img id="lightboxGifImg" alt="Preview GIF" />
+          </div>
+        </div>
+        <div class="lightbox-actions">
+          <button id="lightboxDownloadPngBtn" type="button" class="btn-editorial btn-burgundy btn-sm">⬇ Unduh PNG</button>
+          <button id="lightboxDownloadGifBtn" type="button" class="btn-editorial btn-periwinkle btn-sm hidden">⬇ Unduh GIF</button>
+          <button id="lightboxPrintBtn" type="button" class="btn-editorial btn-blush btn-sm">🖨 Cetak Foto</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner hidden no-print" role="status" aria-live="polite"></div>
 
   <!-- Dedicated Print-Only Target -->
   <section id="printArea" class="print-only" aria-hidden="true">
@@ -816,6 +1027,8 @@
 
   <script src="js/gif-encoder.js"></script>
   <script src="js/qr-generator.js"></script>
+  <script src="js/cloud-config.js"></script>
+  <script src="js/cloud-upload.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
 </body>

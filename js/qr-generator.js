@@ -1,6 +1,6 @@
 /**
- * Pure Client-Side ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M, Versions 1-10)
- * Renders crisp scannable QR codes onto any HTMLCanvasElement with zero external dependencies.
+ * Pure Client-Side ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M, Versions 1-16)
+ * Supports URLs up to ~450 UTF-8 bytes with crisp quiet zone margin and zero external dependencies.
  */
 window.QrGenerator = (() => {
   'use strict';
@@ -56,7 +56,7 @@ window.QrGenerator = (() => {
     return res;
   }
 
-  // Versions 1..10 at ECC Level M: [totalDataBytes, ecBytesPerBlock, g1Blocks, g1DataBytes, g2Blocks, g2DataBytes]
+  // Versions 1..16 at ECC Level M: [totalDataBytes, ecBytesPerBlock, g1Blocks, g1DataBytes, g2Blocks, g2DataBytes]
   const VERSION_M = [
     null,
     [16, 10, 1, 16, 0, 0],   // V1
@@ -69,6 +69,12 @@ window.QrGenerator = (() => {
     [154, 22, 2, 38, 2, 39], // V8
     [182, 22, 3, 36, 2, 37], // V9
     [216, 26, 4, 43, 1, 44], // V10
+    [254, 30, 1, 50, 4, 51], // V11
+    [290, 22, 6, 36, 2, 37], // V12
+    [334, 22, 8, 37, 1, 38], // V13
+    [365, 24, 4, 40, 5, 41], // V14
+    [415, 24, 5, 41, 5, 42], // V15
+    [453, 28, 7, 45, 3, 46], // V16
   ];
 
   const ALIGN_POS = [
@@ -83,6 +89,12 @@ window.QrGenerator = (() => {
     [6, 24, 42],
     [6, 26, 46],
     [6, 28, 50],
+    [6, 30, 54],
+    [6, 32, 58],
+    [6, 34, 62],
+    [6, 26, 46, 66],
+    [6, 26, 48, 70],
+    [6, 26, 50, 74],
   ];
 
   function encodeBytesUtf8(str) {
@@ -90,7 +102,7 @@ window.QrGenerator = (() => {
   }
 
   function selectVersion(byteLen) {
-    for (let v = 1; v <= 10; v += 1) {
+    for (let v = 1; v <= 16; v += 1) {
       const cap = VERSION_M[v][0];
       const ccBits = v <= 9 ? 8 : 16;
       const overheadBits = 4 + ccBits;
@@ -98,7 +110,7 @@ window.QrGenerator = (() => {
         return v;
       }
     }
-    return 10;
+    return 16;
   }
 
   function buildCodewords(bytes, version) {
@@ -371,13 +383,13 @@ window.QrGenerator = (() => {
   }
 
   function renderToCanvas(canvas, text, options = {}) {
-    const darkColor = options.darkColor || '#2E2042';
+    const darkColor = options.darkColor || '#2E1117';
     const lightColor = options.lightColor || '#FFFFFF';
     const { grid, size } = generateMatrix(text);
     const quiet = 4;
     const total = size + quiet * 2;
-    const targetPx = options.pixelSize || 220;
-    const scale = Math.max(3, Math.floor(targetPx / total));
+    const targetPx = options.pixelSize || 320;
+    const scale = Math.max(4, Math.floor(targetPx / total));
     const pxSize = total * scale;
 
     canvas.width = pxSize;
